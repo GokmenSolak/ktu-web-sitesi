@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Karadeniz Teknik Üniversitesi iletişim bilgileri, Kanuni Yerleşkesi adresi, iletişim formu ve sıkça sorulan sorular.">
+  <title>İletişim & SSS | Karadeniz Teknik Üniversitesi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="icon" type="image/png" href="img/ktu-amblem.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="utility-bar">
+      <div class="container utility-inner">
+        <div class="utility-left">
+          <span class="utility-badge"><i class="fa-solid fa-award"></i> Araştırma Üniversitesi</span>
+          <a href="index.html#sayilarla-ktu">Sayılarla KTÜ</a>
+        </div>
+        <div class="utility-links">
+          <a href="programlar.html">Aday Öğrenci</a>
+          <a href="kurumsal.html#mezun">Mezun</a>
+          <a href="programlar.html#kutuphane">Kütüphane</a>
+          <a href="kurumsal.html#farabi">Farabi Hastanesi</a>
+          <a href="https://ubys.ktu.edu.tr/" target="_blank" rel="noopener noreferrer">UBYS</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-main">
+      <div class="container header-inner">
+        <a href="index.html" class="brand" aria-label="Karadeniz Teknik Üniversitesi Ana Sayfa">
+          <img src="img/ktu-amblem.png" alt="KTÜ Amblemi" class="brand-logo">
+          <div class="brand-text">
+            <span class="brand-title">Karadeniz Teknik Üniversitesi</span>
+            <span class="brand-subtitle">Trabzon • 1955</span>
+          </div>
+        </a>
+
+        <button type="button" id="menuToggle" class="menu-toggle" aria-label="Menüyü Aç/Kapat" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <nav id="mainNav" class="main-nav" aria-label="Ana Menü">
+          <ul class="nav-list">
+            <li class="nav-item has-dropdown">
+              <button type="button" class="nav-link dropdown-trigger" aria-expanded="false">
+                Üniversitemiz <i class="fa-solid fa-chevron-down"></i>
+              </button>
+              <div class="dropdown-menu">
+                <a href="kurumsal.html">Tarihçe &amp; Kuruluş</a>
+                <a href="kurumsal.html#misyon-vizyon">Misyon &amp; Vizyon</a>
+                <a href="index.html#sayilarla-ktu">Sayılarla KTÜ</a>
+                <a href="kurumsal.html#kalite">Kalite Komisyonu</a>
+                <a href="kurumsal.html#mezun">Mezunlarla İlişkiler</a>
+                <a href="kurumsal.html#farabi">Farabi Hastanesi</a>
+              </div>
+            </li>
+
+            <li class="nav-item has-dropdown">
+              <button type="button" class="nav-link dropdown-trigger" aria-expanded="false">
+                Akademik <i class="fa-solid fa-chevron-down"></i>
+              </button>
+              <div class="dropdown-menu">
+                <a href="programlar.html">Programını Bul (Bölümler)</a>
+                <a href="index.html#odak-alanlari">Fakülteler &amp; Odak Alanları</a>
+                <a href="programlar.html#akademik-takvim">Akademik Takvim</a>
+                <a href="programlar.html#kutuphane">Faik Ahmet Barutçu Kütüphanesi</a>
+              </div>
+            </li>
+
+            <li class="nav-item has-dropdown">
+              <button type="button" class="nav-link dropdown-trigger" aria-expanded="false">
+                Araştırma <i class="fa-solid fa-chevron-down"></i>
+              </button>
+              <div class="dropdown-menu">
+                <a href="kurumsal.html#misyon-vizyon">Araştırma Üniversitesi Kimliği</a>
+                <a href="index.html#odak-alanlari">Öncelikli Araştırma Alanları</a>
+                <a href="index.html#sayilarla-ktu">Ar-Ge &amp; Sayısal Veriler</a>
+                <a href="kurumsal.html#kalite">Akreditasyon &amp; Kalite</a>
+              </div>
+            </li>
+
+            <li class="nav-item has-dropdown">
+              <button type="button" class="nav-link dropdown-trigger" aria-expanded="false">
+                Öğrenci <i class="fa-solid fa-chevron-down"></i>
+              </button>
+              <div class="dropdown-menu">
+                <a href="iletisim.html#oidb">Öğrenci İşleri (ÖİDB)</a>
+                <a href="iletisim.html#yemek-listesi">Haftalık Yemek Listesi</a>
+                <a href="iletisim.html#ogrenci-kulupleri">Öğrenci Kulüpleri</a>
+                <a href="index.html#kampus">Kampüste Yaşam</a>
+                <a href="iletisim.html#sss">Sıkça Sorulan Sorular</a>
+              </div>
+            </li>
+
+            <li class="nav-item has-dropdown">
+              <button type="button" class="nav-link dropdown-trigger" aria-expanded="false">
+                Uluslararası <i class="fa-solid fa-chevron-down"></i>
+              </button>
+              <div class="dropdown-menu">
+                <a href="programlar.html#uluslararasi">Dış İlişkiler &amp; Erasmus+</a>
+                <a href="programlar.html#uluslararasi">Uluslararası Öğrenci Birimi</a>
+              </div>
+            </li>
+
+            <li class="nav-item">
+              <a href="iletisim.html" class="nav-link nav-direct-link active">İletişim</a>
+            </li>
+          </ul>
+
+          <a href="https://bys.ktu.edu.tr/" target="_blank" rel="noopener noreferrer" class="nav-cta">BYS Giriş</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="page-banner">
+      <canvas class="banner-canvas" aria-hidden="true"></canvas>
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Sayfa Yolu">
+          <a href="index.html">Ana Sayfa</a>
+          <i class="fa-solid fa-chevron-right"></i>
+          <span>İletişim &amp; SSS</span>
+        </nav>
+        <h1 class="serif-heading">İletişim ve Ulaşım</h1>
+        <p>
+          Kanuni Yerleşkesi, akademik birimlerimiz, Öğrenci İşleri Çağrı Merkezi ve kurumsal
+          iletişim kanallarımız üzerinden bize kolayca ulaşabilirsiniz.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="contact-grid">
+          <div class="contact-info-list">
+            <article class="contact-card">
+              <div class="contact-card-icon"><i class="fa-solid fa-location-dot"></i></div>
+              <div>
+                <h3>Rektörlük &amp; Kanuni Yerleşkesi</h3>
+                <p>Karadeniz Teknik Üniversitesi, Rektörlük Binası, Kanuni Yerleşkesi, 61080 Ortahisar / Trabzon</p>
+              </div>
+            </article>
+
+            <article class="contact-card">
+              <div class="contact-card-icon"><i class="fa-solid fa-phone-volume"></i></div>
+              <div>
+                <h3>Telefon &amp; Çağrı Merkezleri</h3>
+                <p>Santral: +90 462 377 30 00<br>Kurumsal İletişim: +90 462 377 31 34<br>Öğrenci İşleri: +90 462 377 33 77<br>Farabi Hastanesi: +90 462 377 50 00</p>
+              </div>
+            </article>
+
+            <article class="contact-card">
+              <div class="contact-card-icon"><i class="fa-solid fa-envelope"></i></div>
+              <div>
+                <h3>Kurumsal E-Posta &amp; KEP</h3>
+                <p>Kurumsal İletişim: kik@ktu.edu.tr<br>Öğrenci İşleri: oidb@ktu.edu.tr<br>KEP: karadenizteknikuniversitesi@hs01.kep.tr</p>
+              </div>
+            </article>
+
+            <article class="contact-card">
+              <div class="contact-card-icon"><i class="fa-solid fa-clock"></i></div>
+              <div>
+                <h3>Mesai Saatleri</h3>
+                <p>Pazartesi – Cuma: 08:00 – 17:00<br>Öğle Arası: 12:00 – 13:00</p>
+              </div>
+            </article>
+          </div>
+
+          <div class="contact-form-box">
+            <h2>Bize Mesaj Gönderin</h2>
+            <p>Soru, görüş ve bilgi talepleriniz ilgili KTÜ birimine yönlendirilecektir.</p>
+
+            <form id="ktuContactForm" class="contact-form" novalidate>
+              <div class="form-grid-2">
+                <div class="form-group">
+                  <label for="fullName">Ad Soyad *</label>
+                  <input type="text" id="fullName" name="fullName" class="form-control" placeholder="Adınız Soyadınız" required>
+                </div>
+                <div class="form-group">
+                  <label for="email">E-Posta Adresi *</label>
+                  <input type="email" id="email" name="email" class="form-control" placeholder="ornek@ktu.edu.tr" required>
+                </div>
+              </div>
+
+              <div class="form-group">
+                <label for="unit">İlgili Birim</label>
+                <select id="unit" name="unit" class="form-control">
+                  <option value="Öğrenci İşleri Daire Başkanlığı">Öğrenci İşleri Daire Başkanlığı</option>
+                  <option value="Kurumsal İletişim Koordinatörlüğü">Kurumsal İletişim Koordinatörlüğü</option>
+                  <option value="Bilgi İşlem Daire Başkanlığı">Bilgi İşlem Daire Başkanlığı</option>
+                  <option value="Dış İlişkiler Genel Koordinatörlüğü">Dış İlişkiler Genel Koordinatörlüğü</option>
+                  <option value="Sağlık, Kültür ve Spor Daire Başkanlığı">Sağlık, Kültür ve Spor Daire Başkanlığı</option>
+                </select>
+              </div>
+
+              <div class="form-group">
+                <label for="message">Mesajınız *</label>
+                <textarea id="message" name="message" class="form-control" placeholder="Talebinizi kısaca açıklayınız..." required></textarea>
+              </div>
+
+              <div id="formFeedback" class="form-feedback hidden" role="status" aria-live="polite"></div>
+
+              <button type="submit" class="btn btn-secondary">
+                <i class="fa-solid fa-paper-plane"></i> Mesajı Gönder
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- ÖĞRENCİ İŞLERİ (ÖİDB) -->
+    <section class="section section-alt" id="oidb">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow"><i class="fa-solid fa-id-card"></i> Öğrenci Hizmetleri</span>
+            <h2 class="section-title">Öğrenci İşleri Daire Başkanlığı (ÖİDB)</h2>
+            <p class="section-desc">
+              Kayıt, ders seçimi, yatay/dikey geçiş, ÇAP/Yandal ve mezuniyet işlemlerine dair temel bilgiler.
+            </p>
+          </div>
+          <a href="https://www.ktu.edu.tr/oidb" target="_blank" rel="noopener noreferrer" class="text-link">
+            Resmi ÖİDB Sayfası <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+
+        <div class="info-cards-grid">
+          <article class="info-card">
+            <div class="info-card-icon"><i class="fa-solid fa-file-signature"></i></div>
+            <h3>Kayıt &amp; Belge İşlemleri</h3>
+            <p>
+              Öğrenci belgesi, transkript (not dökümü) ve askerlik durum belgeleri e-Devlet ve BYS
+              üzerinden e-imzalı olarak anında alınabilir.
+            </p>
+            <div class="info-card-meta">
+              <span>Çağrı Merkezi</span>
+              <span>+90 462 377 33 77</span>
+            </div>
+          </article>
+
+          <article class="info-card">
+            <div class="info-card-icon"><i class="fa-solid fa-arrows-split-up-and-left"></i></div>
+            <h3>Yatay Geçiş, ÇAP &amp; Yandal</h3>
+            <p>
+              Başarı ortalaması ve merkezi yerleştirme puanıyla (Ek Madde-1) geçiş, çift anadal ve
+              yandal başvuruları her dönem çevrim içi olarak yürütülür.
+            </p>
+            <div class="info-card-meta">
+              <span>Başvuru</span>
+              <span>Çevrim İçi Portal</span>
+            </div>
+          </article>
+
+          <article class="info-card">
+            <div class="info-card-icon"><i class="fa-solid fa-graduation-cap"></i></div>
+            <h3>Mezuniyet &amp; Diploma</h3>
+            <p>
+              Tüm ders ve staj yükümlülüklerini tamamlayan öğrencilerimiz diploma ve diploma eki
+              (DS) işlemlerini fakülte sekreterlikleri ve ÖİDB üzerinden takip edebilir.
+            </p>
+            <div class="info-card-meta">
+              <span>E-Posta</span>
+              <span>oidb@ktu.edu.tr</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HAFTALIK YEMEK LİSTESİ (SKS) -->
+    <section class="section section-dark" id="yemek-listesi">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow"><i class="fa-solid fa-utensils"></i> Sağlık, Kültür ve Spor (SKS)</span>
+            <h2 class="section-title">Haftalık Öğrenci Yemek Listesi</h2>
+            <p class="section-desc">
+              Kanuni Yerleşkesi Merkez Yemekhanesi örnek haftalık menüsü (Diyetisyen onaylı, 4 çeşit dengeli öğün).
+            </p>
+          </div>
+          <a href="https://www.ktu.edu.tr/sks/yemeklistesi" target="_blank" rel="noopener noreferrer" class="text-link">
+            Güncel SKS Menüsü <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+
+        <div class="menu-days-grid">
+          <article class="menu-day-card">
+            <div class="menu-day-header">
+              <h4>Pazartesi</h4>
+              <span class="menu-kcal">1.080 kcal</span>
+            </div>
+            <ul class="menu-items-list">
+              <li><i class="fa-solid fa-circle"></i> Mercimek Çorbası</li>
+              <li><i class="fa-solid fa-circle"></i> Orman Kebabı</li>
+              <li><i class="fa-solid fa-circle"></i> Şehriyeli Pirinç Pilavı</li>
+              <li><i class="fa-solid fa-circle"></i> Mevsim Salata</li>
+            </ul>
+          </article>
+
+          <article class="menu-day-card">
+            <div class="menu-day-header">
+              <h4>Salı</h4>
+              <span class="menu-kcal">1.120 kcal</span>
+            </div>
+            <ul class="menu-items-list">
+              <li><i class="fa-solid fa-circle"></i> Ezogelin Çorbası</li>
+              <li><i class="fa-solid fa-circle"></i> Fırın Tavuk &amp; Patates</li>
+              <li><i class="fa-solid fa-circle"></i> Soslu Makarna</li>
+              <li><i class="fa-solid fa-circle"></i> Ayran</li>
+            </ul>
+          </article>
+
+          <article class="menu-day-card">
+            <div class="menu-day-header">
+              <h4>Çarşamba</h4>
+              <span class="menu-kcal">1.050 kcal</span>
+            </div>
+            <ul class="menu-items-list">
+              <li><i class="fa-solid fa-circle"></i> Yayla Çorbası</li>
+              <li><i class="fa-solid fa-circle"></i> Etli Kuru Fasulye</li>
+              <li><i class="fa-solid fa-circle"></i> Tereyağlı Pilav</li>
+              <li><i class="fa-solid fa-circle"></i> Turşu &amp; Meyve</li>
+            </ul>
+          </article>
+
+          <article class="menu-day-card">
+            <div class="menu-day-header">
+              <h4>Perşembe</h4>
+              <span class="menu-kcal">1.150 kcal</span>
+            </div>
+            <ul class="menu-items-list">
+              <li><i class="fa-solid fa-circle"></i> Domates Çorbası</li>
+              <li><i class="fa-solid fa-circle"></i> İzmir Köfte</li>
+              <li><i class="fa-solid fa-circle"></i> Bulgur Pilavı</li>
+              <li><i class="fa-solid fa-circle"></i> Sütlaç</li>
+            </ul>
+          </article>
+
+          <article class="menu-day-card">
+            <div class="menu-day-header">
+              <h4>Cuma</h4>
+              <span class="menu-kcal">1.090 kcal</span>
+            </div>
+            <ul class="menu-items-list">
+              <li><i class="fa-solid fa-circle"></i> Tarhana Çorbası</li>
+              <li><i class="fa-solid fa-circle"></i> Tavuk Sote</li>
+              <li><i class="fa-solid fa-circle"></i> Erişte</li>
+              <li><i class="fa-solid fa-circle"></i> Cacık</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ÖĞRENCİ KULÜPLERİ (SKS) -->
+    <section class="section section-alt" id="ogrenci-kulupleri">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow"><i class="fa-solid fa-users"></i> Sosyal &amp; Teknik Topluluklar</span>
+            <h2 class="section-title">KTÜ Öğrenci Kulüpleri</h2>
+            <p class="section-desc">
+              Teknoloji, girişimcilik, kültür, sanat ve spor alanlarında aktif onlarca öğrenci kulübüyle
+              kampüs yaşamına katılın.
+            </p>
+          </div>
+          <a href="https://www.ktu.edu.tr/sks/ogrencikulupleri" target="_blank" rel="noopener noreferrer" class="text-link">
+            Tüm Kulüp Listesi <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+
+        <div class="clubs-grid">
+          <article class="club-card">
+            <span class="club-category">Bilişim &amp; Yönetim</span>
+            <h4>KTÜ YBS Kulübü</h4>
+            <p>Yazılım, veri analitiği, siber güvenlik ve kariyer zirveleri düzenleyen öğrenci topluluğu.</p>
+          </article>
+          <article class="club-card">
+            <span class="club-category">Mühendislik</span>
+            <h4>IEEE KTÜ Öğrenci Kolu</h4>
+            <p>Elektrik-elektronik, robotik, yapay zekâ atölyeleri ve ulusal teknoloji yarışmaları.</p>
+          </article>
+          <article class="club-card">
+            <span class="club-category">Teknoloji</span>
+            <h4>Bilgisayar &amp; Bilişim Kulübü</h4>
+            <p>Algoritma kampları, açık kaynak yazılım etkinlikleri ve hackathon organizasyonları.</p>
+          </article>
+          <article class="club-card">
+            <span class="club-category">Teknofest &amp; Savunma</span>
+            <h4>Uzay ve Havacılık Kulübü</h4>
+            <p>İnsansız hava aracı (İHA), roket ve otonom sistem geliştirme proje takımları.</p>
+          </article>
+          <article class="club-card">
+            <span class="club-category">Kültür &amp; Sanat</span>
+            <h4>KTÜ Tiyatro &amp; Müzik</h4>
+            <p>Osman Turan Kültür ve Kongre Merkezi'nde sahnelenen oyunlar ve kampüs konserleri.</p>
+          </article>
+          <article class="club-card">
+            <span class="club-category">Doğa &amp; Spor</span>
+            <h4>Dağcılık ve Kış Sporları</h4>
+            <p>Doğu Karadeniz yaylalarında doğa yürüyüşleri, kampçılık ve temel dağcılık eğitimleri.</p>
+          </article>
+          <article class="club-card">
+            <span class="club-category">Girişimcilik</span>
+            <h4>İşletme ve Ekonomi Kulübü</h4>
+            <p>Vaka analiz yarışmaları, finans seminerleri ve sektör liderleriyle kariyer buluşmaları.</p>
+          </article>
+          <article class="club-card">
+            <span class="club-category">Sosyal Sorumluluk</span>
+            <h4>Genç Kızılay &amp; Gönüllülük</h4>
+            <p>Toplumsal dayanışma, kan bağışı kampanyaları ve çevre bilinci projeleri.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sss">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow"><i class="fa-solid fa-circle-question"></i> Yardım Merkezi</span>
+            <h2 class="section-title">Sıkça Sorulan Sorular</h2>
+          </div>
+        </div>
+
+        <div class="faq-list">
+          <article class="faq-item open">
+            <button type="button" class="faq-question" aria-expanded="true">
+              <span>Kanuni Yerleşkesi'ne Trabzon Havalimanı ve şehir merkezinden nasıl ulaşabilirim?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Kanuni Yerleşkesi Trabzon Havalimanı'na yaklaşık 5 dakika mesafededir. Şehir merkezinden
+                (Meydan) kalkan belediye otobüsleri ve Kalkınma/Üniversite dolmuşlarıyla kampüs kapılarına
+                doğrudan ulaşım sağlanabilir.
+              </p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>BYS / UBYS şifremi unuttum, nasıl yenileyebilirim?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>
+                BYS (bys.ktu.edu.tr) veya UBYS (ubys.ktu.edu.tr) giriş ekranında yer alan "Şifremi Unuttum"
+                bağlantısı üzerinden kurumsal e-posta doğrulamasıyla şifrenizi yenileyebilirsiniz.
+              </p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Çift Anadal (ÇAP) ve Yandal başvuruları ne zaman yapılır?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>
+                ÇAP ve Yandal başvuruları her akademik yılın güz ve bahar yarıyılları öncesinde KTÜ
+                Akademik Takvimi'nde ilan edilen tarihlerde Öğrenci İşleri Daire Başkanlığı (ÖİDB)
+                üzerinden çevrim içi olarak alınmaktadır.
+              </p>
+            </div>
+          </article>
+
+          <article class="faq-item">
+            <button type="button" class="faq-question" aria-expanded="false">
+              <span>Öğrenci kulüplerine nasıl üye olabilirim?</span>
+              <i class="fa-solid fa-chevron-down"></i>
+            </button>
+            <div class="faq-answer">
+              <p>
+                Her eğitim-öğretim yılı başında düzenlenen Kulüp Tanıtım Günleri'nde veya yıl boyunca
+                Sağlık, Kültür ve Spor Daire Başkanlığı (SKS) üzerinden öğrenci topluluklarına
+                katılabilirsiniz.
+              </p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a href="index.html" class="footer-logo-badge" aria-label="Karadeniz Teknik Üniversitesi Ana Sayfa">
+            <img src="img/ktu-logo-yatay.png" alt="Karadeniz Teknik Üniversitesi 1955 Resmi Logosu" class="footer-logo-img">
+          </a>
+          <p>
+            20 Mayıs 1955 tarihinde kurulan Karadeniz Teknik Üniversitesi; İstanbul ve Ankara dışında
+            kurulan ilk üniversite ve Türkiye'nin ikinci teknik üniversitesi olarak bilim, teknoloji ve
+            toplumsal katkı odaklı eğitimini sürdürmektedir.
+          </p>
+          <div class="social-links" aria-label="Resmi Sosyal Medya Hesapları">
+            <a href="https://www.instagram.com/tcktu1955" target="_blank" rel="noopener noreferrer" aria-label="KTÜ Resmi Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://x.com/tcktu1955" target="_blank" rel="noopener noreferrer" aria-label="KTÜ Resmi X"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="https://www.linkedin.com/school/ktu1955" target="_blank" rel="noopener noreferrer" aria-label="KTÜ Resmi LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="https://www.youtube.com/tcktu1955" target="_blank" rel="noopener noreferrer" aria-label="KTÜ Resmi YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="https://www.facebook.com/tcktu1955" target="_blank" rel="noopener noreferrer" aria-label="KTÜ Resmi Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h3>Üniversitemiz</h3>
+          <ul class="footer-links">
+            <li><a href="kurumsal.html">Tarihçe &amp; Kuruluş</a></li>
+            <li><a href="kurumsal.html#misyon-vizyon">Misyon &amp; Vizyon</a></li>
+            <li><a href="index.html#sayilarla-ktu">Sayılarla KTÜ</a></li>
+            <li><a href="kurumsal.html#kalite">Kalite Komisyonu</a></li>
+            <li><a href="kurumsal.html#mezun">Mezunlarla İlişkiler</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Akademik &amp; Hızlı Erişim</h3>
+          <ul class="footer-links">
+            <li><a href="programlar.html">Programını Bul</a></li>
+            <li><a href="programlar.html#akademik-takvim">Akademik Takvim</a></li>
+            <li><a href="programlar.html#kutuphane">Faik Ahmet Barutçu Kütüphanesi</a></li>
+            <li><a href="kurumsal.html#farabi">Farabi Hastanesi</a></li>
+            <li><a href="programlar.html#uluslararasi">Dış İlişkiler (Erasmus+)</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>İletişim Bilgileri</h3>
+          <ul class="footer-contact-list">
+            <li>
+              <i class="fa-solid fa-location-dot"></i>
+              <span>Rektörlük Binası, Kanuni Yerleşkesi, 61080 Ortahisar / Trabzon</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-phone"></i>
+              <span>Santral: +90 462 377 30 00</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-headset"></i>
+              <span>Öğrenci İşleri: +90 462 377 33 77</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-envelope"></i>
+              <span>kik@ktu.edu.tr | oidb@ktu.edu.tr</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-shield-halved"></i>
+              <span>KEP: karadenizteknikuniversitesi@hs01.kep.tr</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Karadeniz Teknik Üniversitesi. Web Tasarımı Dersi Projesi kapsamında hazırlanmıştır.</p>
+        <p>Kanuni Yerleşkesi • Ortahisar, Trabzon</p>
+      </div>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+</html>

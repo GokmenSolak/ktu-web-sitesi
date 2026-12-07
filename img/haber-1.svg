@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="h1" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#0B2545"/>
+      <stop offset="100%" stop-color="#007791"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#h1)"/>
+  <circle cx="640" cy="120" r="160" fill="rgba(200,162,74,0.14)"/>
+  <g stroke="rgba(255,255,255,0.22)" stroke-width="2" fill="none">
+    <rect x="80" y="90" width="220" height="140" rx="12"/>
+    <rect x="140" y="150" width="240" height="150" rx="12"/>
+    <line x1="80" y1="360" x2="720" y2="360"/>
+    <circle cx="580" cy="250" r="72"/>
+    <circle cx="580" cy="250" r="36"/>
+  </g>
+  <text x="64" y="430" fill="#FFFFFF" font-family="sans-serif" font-size="28" font-weight="700">SAYILARLA KTÜ</text>
+  <text x="64" y="462" fill="#C8A24A" font-family="sans-serif" font-size="16" font-weight="600">Kurumsal Veri ve İstatistik Portalı</text>
+</svg>

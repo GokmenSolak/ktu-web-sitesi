@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="560" height="380" viewBox="0 0 560 380">
+  <!-- Büyük, ferah ve göz yormayan geometrik altıgen doku -->
+  <polygon points="183.82,74.00 183.82,150.00 118.00,188.00 52.18,150.00 52.18,74.00 118.00,36.00" fill="none" stroke="#0B2545" stroke-opacity="0.042" stroke-width="1.2"/>
+  <polygon points="163.03,86.00 163.03,138.00 118.00,164.00 72.97,138.00 72.97,86.00 118.00,60.00" fill="#007791" fill-opacity="0.018" stroke="#007791" stroke-opacity="0.035" stroke-width="1"/>
+  <polygon points="315.42,150.00 315.42,226.00 249.60,264.00 183.78,226.00 183.78,150.00 249.60,112.00" fill="#C8A24A" fill-opacity="0.016" stroke="#0B2545" stroke-opacity="0.036" stroke-width="1.1"/>
+  <polygon points="496.89,62.00 496.89,130.00 438.00,164.00 379.11,130.00 379.11,62.00 438.00,28.00" fill="none" stroke="#007791" stroke-opacity="0.038" stroke-width="1.1"/>
+  <polygon points="509.01,245.00 509.01,327.00 438.00,368.00 366.99,327.00 366.99,245.00 438.00,204.00" fill="none" stroke="#0B2545" stroke-opacity="0.034" stroke-width="1.2"/>
+  <polygon points="486.50,258.00 486.50,314.00 438.00,342.00 389.50,314.00 389.50,258.00 438.00,230.00" fill="#007791" fill-opacity="0.014" stroke="none"/>
+  <circle cx="118" cy="112" r="2.5" fill="#C8A24A" fill-opacity="0.08"/>
+  <circle cx="438" cy="96" r="2.5" fill="#007791" fill-opacity="0.08"/>
+</svg>

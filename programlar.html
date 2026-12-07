@@ -1,0 +1,728 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Karadeniz Teknik Üniversitesi lisans programlarını fakülte, puan türü ve anahtar kelimeye göre arayın ve filtreleyin.">
+  <title>Programını Bul | Karadeniz Teknik Üniversitesi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="icon" type="image/png" href="img/ktu-amblem.png">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="utility-bar">
+      <div class="container utility-inner">
+        <div class="utility-left">
+          <span class="utility-badge"><i class="fa-solid fa-award"></i> Araştırma Üniversitesi</span>
+          <a href="index.html#sayilarla-ktu">Sayılarla KTÜ</a>
+        </div>
+        <div class="utility-links">
+          <a href="programlar.html">Aday Öğrenci</a>
+          <a href="kurumsal.html#mezun">Mezun</a>
+          <a href="programlar.html#kutuphane">Kütüphane</a>
+          <a href="kurumsal.html#farabi">Farabi Hastanesi</a>
+          <a href="https://ubys.ktu.edu.tr/" target="_blank" rel="noopener noreferrer">UBYS</a>
+        </div>
+      </div>
+    </div>
+
+    <div class="header-main">
+      <div class="container header-inner">
+        <a href="index.html" class="brand" aria-label="Karadeniz Teknik Üniversitesi Ana Sayfa">
+          <img src="img/ktu-amblem.png" alt="KTÜ Amblemi" class="brand-logo">
+          <div class="brand-text">
+            <span class="brand-title">Karadeniz Teknik Üniversitesi</span>
+            <span class="brand-subtitle">Trabzon • 1955</span>
+          </div>
+        </a>
+
+        <button type="button" id="menuToggle" class="menu-toggle" aria-label="Menüyü Aç/Kapat" aria-expanded="false">
+          <i class="fa-solid fa-bars"></i>
+        </button>
+
+        <nav id="mainNav" class="main-nav" aria-label="Ana Menü">
+          <ul class="nav-list">
+            <li class="nav-item has-dropdown">
+              <button type="button" class="nav-link dropdown-trigger" aria-expanded="false">
+                Üniversitemiz <i class="fa-solid fa-chevron-down"></i>
+              </button>
+              <div class="dropdown-menu">
+                <a href="kurumsal.html">Tarihçe &amp; Kuruluş</a>
+                <a href="kurumsal.html#misyon-vizyon">Misyon &amp; Vizyon</a>
+                <a href="index.html#sayilarla-ktu">Sayılarla KTÜ</a>
+                <a href="kurumsal.html#kalite">Kalite Komisyonu</a>
+                <a href="kurumsal.html#mezun">Mezunlarla İlişkiler</a>
+                <a href="kurumsal.html#farabi">Farabi Hastanesi</a>
+              </div>
+            </li>
+
+            <li class="nav-item has-dropdown">
+              <button type="button" class="nav-link dropdown-trigger active" aria-expanded="false">
+                Akademik <i class="fa-solid fa-chevron-down"></i>
+              </button>
+              <div class="dropdown-menu">
+                <a href="programlar.html">Programını Bul (Bölümler)</a>
+                <a href="index.html#odak-alanlari">Fakülteler &amp; Odak Alanları</a>
+                <a href="programlar.html#akademik-takvim">Akademik Takvim</a>
+                <a href="programlar.html#kutuphane">Faik Ahmet Barutçu Kütüphanesi</a>
+              </div>
+            </li>
+
+            <li class="nav-item has-dropdown">
+              <button type="button" class="nav-link dropdown-trigger" aria-expanded="false">
+                Araştırma <i class="fa-solid fa-chevron-down"></i>
+              </button>
+              <div class="dropdown-menu">
+                <a href="kurumsal.html#misyon-vizyon">Araştırma Üniversitesi Kimliği</a>
+                <a href="index.html#odak-alanlari">Öncelikli Araştırma Alanları</a>
+                <a href="index.html#sayilarla-ktu">Ar-Ge &amp; Sayısal Veriler</a>
+                <a href="kurumsal.html#kalite">Akreditasyon &amp; Kalite</a>
+              </div>
+            </li>
+
+            <li class="nav-item has-dropdown">
+              <button type="button" class="nav-link dropdown-trigger" aria-expanded="false">
+                Öğrenci <i class="fa-solid fa-chevron-down"></i>
+              </button>
+              <div class="dropdown-menu">
+                <a href="iletisim.html#oidb">Öğrenci İşleri (ÖİDB)</a>
+                <a href="iletisim.html#yemek-listesi">Haftalık Yemek Listesi</a>
+                <a href="iletisim.html#ogrenci-kulupleri">Öğrenci Kulüpleri</a>
+                <a href="index.html#kampus">Kampüste Yaşam</a>
+                <a href="iletisim.html#sss">Sıkça Sorulan Sorular</a>
+              </div>
+            </li>
+
+            <li class="nav-item has-dropdown">
+              <button type="button" class="nav-link dropdown-trigger" aria-expanded="false">
+                Uluslararası <i class="fa-solid fa-chevron-down"></i>
+              </button>
+              <div class="dropdown-menu">
+                <a href="programlar.html#uluslararasi">Dış İlişkiler &amp; Erasmus+</a>
+                <a href="programlar.html#uluslararasi">Uluslararası Öğrenci Birimi</a>
+              </div>
+            </li>
+
+            <li class="nav-item">
+              <a href="iletisim.html" class="nav-link nav-direct-link">İletişim</a>
+            </li>
+          </ul>
+
+          <a href="https://bys.ktu.edu.tr/" target="_blank" rel="noopener noreferrer" class="nav-cta">BYS Giriş</a>
+        </nav>
+      </div>
+    </div>
+  </header>
+  <main>
+    <section class="page-banner">
+      <canvas class="banner-canvas" aria-hidden="true"></canvas>
+      <div class="container">
+        <nav class="breadcrumb" aria-label="Sayfa Yolu">
+          <a href="index.html">Ana Sayfa</a>
+          <i class="fa-solid fa-chevron-right"></i>
+          <span>Programını Bul</span>
+        </nav>
+        <h1 class="serif-heading">Programını Bul</h1>
+        <p>
+          Karadeniz Teknik Üniversitesi fakültelerindeki lisans programlarını anahtar kelime,
+          fakülte ve YKS puan türüne göre anlık olarak filtreleyin.
+        </p>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="filter-bar" role="search" aria-label="Program Filtreleme">
+          <div class="form-group">
+            <label for="programSearch">Bölüm veya Fakülte Ara</label>
+            <input type="text" id="programSearch" class="form-control" placeholder="Örn: Yönetim Bilişim, Bilgisayar, Tıp...">
+          </div>
+
+          <div class="form-group">
+            <label for="facultyFilter">Fakülte</label>
+            <select id="facultyFilter" class="form-control">
+              <option value="all">Tüm Fakülteler</option>
+              <option value="Diş Hekimliği Fakültesi">Diş Hekimliği Fakültesi</option>
+              <option value="Eczacılık Fakültesi">Eczacılık Fakültesi</option>
+              <option value="Edebiyat Fakültesi">Edebiyat Fakültesi</option>
+              <option value="Fen Fakültesi">Fen Fakültesi</option>
+              <option value="Mimarlık Fakültesi">Mimarlık Fakültesi</option>
+              <option value="Mühendislik Fakültesi">Mühendislik Fakültesi</option>
+              <option value="Orman Fakültesi">Orman Fakültesi</option>
+              <option value="Sağlık Bilimleri Fakültesi">Sağlık Bilimleri Fakültesi</option>
+              <option value="Sürmene Deniz Bilimleri Fakültesi">Sürmene Deniz Bilimleri Fakültesi</option>
+              <option value="Tıp Fakültesi">Tıp Fakültesi</option>
+              <option value="İktisadi ve İdari Bilimler Fakültesi">İktisadi ve İdari Bilimler Fakültesi</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="scoreFilter">Puan Türü</label>
+            <select id="scoreFilter" class="form-control">
+              <option value="all">Tümü</option>
+              <option value="SAY">SAY (Sayısal)</option>
+              <option value="EA">EA (Eşit Ağırlık)</option>
+              <option value="SÖZ">SÖZ (Sözel)</option>
+              <option value="DİL">DİL (Yabancı Dil)</option>
+            </select>
+          </div>
+
+          <button type="button" id="resetFilters" class="btn btn-outline-dark">
+            <i class="fa-solid fa-rotate-left"></i> Sıfırla
+          </button>
+        </div>
+
+        <div class="results-meta">
+          <strong id="resultsCount">21 program listeleniyor</strong>
+          <span>Kaynak: <a href="https://www.ktu.edu.tr/oidb" target="_blank" rel="noopener noreferrer" class="text-link">KTÜ Öğrenci İşleri Daire Başkanlığı</a></span>
+        </div>
+
+        <div class="programs-grid" id="programsGrid">
+          <article class="program-card" data-name="Yönetim Bilişim Sistemleri" data-faculty="İktisadi ve İdari Bilimler Fakültesi" data-score="EA">
+            <div class="program-badges">
+              <span class="badge badge-score">EA</span>
+              <span class="badge badge-lang">Türkçe</span>
+              <span class="badge badge-duration">4 Yıl</span>
+            </div>
+            <h3>Yönetim Bilişim Sistemleri</h3>
+            <p class="program-faculty">İktisadi ve İdari Bilimler Fakültesi</p>
+            <div class="program-info">
+              <span>2026 YKS Sıralama</span>
+              <strong>74.214</strong>
+            </div>
+          </article>
+          <article class="program-card" data-name="Bilgisayar Mühendisliği" data-faculty="Mühendislik Fakültesi" data-score="SAY">
+            <div class="program-badges">
+              <span class="badge badge-score">SAY</span>
+              <span class="badge badge-lang">Türkçe</span>
+              <span class="badge badge-duration">4 Yıl</span>
+            </div>
+            <h3>Bilgisayar Mühendisliği</h3>
+            <p class="program-faculty">Mühendislik Fakültesi</p>
+            <div class="program-info">
+              <span>2026 YKS Sıralama</span>
+              <strong>85.774</strong>
+            </div>
+          </article>
+          <article class="program-card" data-name="Yapay Zekâ ve Veri Mühendisliği" data-faculty="Mühendislik Fakültesi" data-score="SAY">
+            <div class="program-badges">
+              <span class="badge badge-score">SAY</span>
+              <span class="badge badge-lang">%100 İngilizce</span>
+              <span class="badge badge-duration">4 Yıl</span>
+            </div>
+            <h3>Yapay Zekâ ve Veri Mühendisliği</h3>
+            <p class="program-faculty">Mühendislik Fakültesi</p>
+            <div class="program-info">
+              <span>2026 YKS Sıralama</span>
+              <strong>68.578</strong>
+            </div>
+          </article>
+          <article class="program-card" data-name="Yazılım Mühendisliği" data-faculty="Mühendislik Fakültesi" data-score="SAY">
+            <div class="program-badges">
+              <span class="badge badge-score">SAY</span>
+              <span class="badge badge-lang">%100 İngilizce</span>
+              <span class="badge badge-duration">4 Yıl</span>
+            </div>
+            <h3>Yazılım Mühendisliği</h3>
+            <p class="program-faculty">Mühendislik Fakültesi</p>
+            <div class="program-info">
+              <span>2026 YKS Sıralama</span>
+              <strong>105.947</strong>
+            </div>
+          </article>
+          <article class="program-card" data-name="Elektrik-Elektronik Mühendisliği" data-faculty="Mühendislik Fakültesi" data-score="SAY">
+            <div class="program-badges">
+              <span class="badge badge-score">SAY</span>
+              <span class="badge badge-lang">%100 İngilizce</span>
+              <span class="badge badge-duration">4 Yıl</span>
+            </div>
+            <h3>Elektrik-Elektronik Mühendisliği</h3>
+            <p class="program-faculty">Mühendislik Fakültesi</p>
+            <div class="program-info">
+              <span>2026 YKS Sıralama</span>
+              <strong>58.415</strong>
+            </div>
+          </article>
+          <article class="program-card" data-name="Endüstri Mühendisliği" data-faculty="Mühendislik Fakültesi" data-score="SAY">
+            <div class="program-badges">
+              <span class="badge badge-score">SAY</span>
+              <span class="badge badge-lang">Türkçe</span>
+              <span class="badge badge-duration">4 Yıl</span>
+            </div>
+            <h3>Endüstri Mühendisliği</h3>
+            <p class="program-faculty">Mühendislik Fakültesi</p>
+            <div class="program-info">
+              <span>2026 YKS Sıralama</span>
+              <strong>94.576</strong>
+            </div>
+          </article>
+          <article class="program-card" data-name="Makine Mühendisliği" data-faculty="Mühendislik Fakültesi" data-score="SAY">
+            <div class="program-badges">
+              <span class="badge badge-score">SAY</span>
+              <span class="badge badge-lang">Türkçe</span>
+              <span class="badge badge-duration">4 Yıl</span>
+            </div>
+            <h3>Makine Mühendisliği</h3>
+            <p class="program-faculty">Mühendislik Fakültesi</p>
+            <div class="program-info">
+              <span>2026 YKS Sıralama</span>
+              <strong>89.745</strong>
+            </div>
+          </article>
+          <article class="program-card" data-name="Tıp" data-faculty="Tıp Fakültesi" data-score="SAY">
+            <div class="program-badges">
+              <span class="badge badge-score">SAY</span>
+              <span class="badge badge-lang">Türkçe</span>
+              <span class="badge badge-duration">6 Yıl</span>
+            </div>
+            <h3>Tıp</h3>
+            <p class="program-faculty">Tıp Fakültesi</p>
+            <div class="program-info">
+              <span>2026 YKS Sıralama</span>
+              <strong>12.455</strong>
+            </div>
+          </article>
+          <article class="program-card" data-name="Diş Hekimliği" data-faculty="Diş Hekimliği Fakültesi" data-score="SAY">
+            <div class="program-badges">
+              <span class="badge badge-score">SAY</span>
+              <span class="badge badge-lang">Türkçe</span>
+              <span class="badge badge-duration">5 Yıl</span>
+            </div>
+            <h3>Diş Hekimliği</h3>
+            <p class="program-faculty">Diş Hekimliği Fakültesi</p>
+            <div class="program-info">
+              <span>2026 YKS Sıralama</span>
+              <strong>30.749</strong>
+            </div>
+          </article>
+          <article class="program-card" data-name="Eczacılık" data-faculty="Eczacılık Fakültesi" data-score="SAY">
+            <div class="program-badges">
+              <span class="badge badge-score">SAY</span>
+              <span class="badge badge-lang">Türkçe</span>
+              <span class="badge badge-duration">5 Yıl</span>
+            </div>
+            <h3>Eczacılık</h3>
+            <p class="program-faculty">Eczacılık Fakültesi</p>
+            <div class="program-info">
+              <span>2026 YKS Sıralama</span>
+              <strong>43.727</strong>
+            </div>
+          </article>
+          <article class="program-card" data-name="Hemşirelik" data-faculty="Sağlık Bilimleri Fakültesi" data-score="SAY">
+            <div class="program-badges">
+              <span class="badge badge-score">SAY</span>
+              <span class="badge badge-lang">Türkçe</span>
+              <span class="badge badge-duration">4 Yıl</span>
+            </div>
+            <h3>Hemşirelik</h3>
+            <p class="program-faculty">Sağlık Bilimleri Fakültesi</p>
+            <div class="program-info">
+              <span>2026 YKS Sıralama</span>
+              <strong>107.025</strong>
+            </div>
+          </article>
+          <article class="program-card" data-name="Gemi Makineleri İşletme Mühendisliği" data-faculty="Sürmene Deniz Bilimleri Fakültesi" data-score="SAY">
+            <div class="program-badges">
+              <span class="badge badge-score">SAY</span>
+              <span class="badge badge-lang">Türkçe</span>
+              <span class="badge badge-duration">4 Yıl</span>
+            </div>
+            <h3>Gemi Makineleri İşletme Mühendisliği</h3>
+            <p class="program-faculty">Sürmene Deniz Bilimleri Fakültesi</p>
+            <div class="program-info">
+              <span>2026 YKS Sıralama</span>
+              <strong>70.402</strong>
+            </div>
+          </article>
+          <article class="program-card" data-name="Deniz Ulaştırma İşletme Mühendisliği" data-faculty="Sürmene Deniz Bilimleri Fakültesi" data-score="SAY">
+            <div class="program-badges">
+              <span class="badge badge-score">SAY</span>
+              <span class="badge badge-lang">Türkçe</span>
+              <span class="badge badge-duration">4 Yıl</span>
+            </div>
+            <h3>Deniz Ulaştırma İşletme Mühendisliği</h3>
+            <p class="program-faculty">Sürmene Deniz Bilimleri Fakültesi</p>
+            <div class="program-info">
+              <span>2026 YKS Sıralama</span>
+              <strong>91.890</strong>
+            </div>
+          </article>
+          <article class="program-card" data-name="Mimarlık" data-faculty="Mimarlık Fakültesi" data-score="SAY">
+            <div class="program-badges">
+              <span class="badge badge-score">SAY</span>
+              <span class="badge badge-lang">Türkçe</span>
+              <span class="badge badge-duration">4 Yıl</span>
+            </div>
+            <h3>Mimarlık</h3>
+            <p class="program-faculty">Mimarlık Fakültesi</p>
+            <div class="program-info">
+              <span>2026 YKS Sıralama</span>
+              <strong>168.400</strong>
+            </div>
+          </article>
+          <article class="program-card" data-name="Yazılım Geliştirme" data-faculty="Fen Fakültesi" data-score="SAY">
+            <div class="program-badges">
+              <span class="badge badge-score">SAY</span>
+              <span class="badge badge-lang">Türkçe</span>
+              <span class="badge badge-duration">4 Yıl</span>
+            </div>
+            <h3>Yazılım Geliştirme</h3>
+            <p class="program-faculty">Fen Fakültesi</p>
+            <div class="program-info">
+              <span>2026 YKS Sıralama</span>
+              <strong>201.471</strong>
+            </div>
+          </article>
+          <article class="program-card" data-name="Moleküler Biyoloji ve Genetik" data-faculty="Fen Fakültesi" data-score="SAY">
+            <div class="program-badges">
+              <span class="badge badge-score">SAY</span>
+              <span class="badge badge-lang">Türkçe</span>
+              <span class="badge badge-duration">4 Yıl</span>
+            </div>
+            <h3>Moleküler Biyoloji ve Genetik</h3>
+            <p class="program-faculty">Fen Fakültesi</p>
+            <div class="program-info">
+              <span>2026 YKS Sıralama</span>
+              <strong>184.602</strong>
+            </div>
+          </article>
+          <article class="program-card" data-name="Psikoloji" data-faculty="Edebiyat Fakültesi" data-score="EA">
+            <div class="program-badges">
+              <span class="badge badge-score">EA</span>
+              <span class="badge badge-lang">Türkçe</span>
+              <span class="badge badge-duration">4 Yıl</span>
+            </div>
+            <h3>Psikoloji</h3>
+            <p class="program-faculty">Edebiyat Fakültesi</p>
+            <div class="program-info">
+              <span>2026 YKS Sıralama</span>
+              <strong>74.060</strong>
+            </div>
+          </article>
+          <article class="program-card" data-name="İngiliz Dili ve Edebiyatı" data-faculty="Edebiyat Fakültesi" data-score="DİL">
+            <div class="program-badges">
+              <span class="badge badge-score">DİL</span>
+              <span class="badge badge-lang">%100 İngilizce</span>
+              <span class="badge badge-duration">4 Yıl</span>
+            </div>
+            <h3>İngiliz Dili ve Edebiyatı</h3>
+            <p class="program-faculty">Edebiyat Fakültesi</p>
+            <div class="program-info">
+              <span>2026 YKS Sıralama</span>
+              <strong>23.396</strong>
+            </div>
+          </article>
+          <article class="program-card" data-name="Tarih" data-faculty="Edebiyat Fakültesi" data-score="SÖZ">
+            <div class="program-badges">
+              <span class="badge badge-score">SÖZ</span>
+              <span class="badge badge-lang">Türkçe</span>
+              <span class="badge badge-duration">4 Yıl</span>
+            </div>
+            <h3>Tarih</h3>
+            <p class="program-faculty">Edebiyat Fakültesi</p>
+            <div class="program-info">
+              <span>2026 YKS Sıralama</span>
+              <strong>130.178</strong>
+            </div>
+          </article>
+          <article class="program-card" data-name="Uluslararası İlişkiler" data-faculty="İktisadi ve İdari Bilimler Fakültesi" data-score="EA">
+            <div class="program-badges">
+              <span class="badge badge-score">EA</span>
+              <span class="badge badge-lang">%100 İngilizce</span>
+              <span class="badge badge-duration">4 Yıl</span>
+            </div>
+            <h3>Uluslararası İlişkiler</h3>
+            <p class="program-faculty">İktisadi ve İdari Bilimler Fakültesi</p>
+            <div class="program-info">
+              <span>2026 YKS Sıralama</span>
+              <strong>190.472</strong>
+            </div>
+          </article>
+          <article class="program-card" data-name="Orman Mühendisliği" data-faculty="Orman Fakültesi" data-score="SAY">
+            <div class="program-badges">
+              <span class="badge badge-score">SAY</span>
+              <span class="badge badge-lang">Türkçe</span>
+              <span class="badge badge-duration">4 Yıl</span>
+            </div>
+            <h3>Orman Mühendisliği</h3>
+            <p class="program-faculty">Orman Fakültesi</p>
+            <div class="program-info">
+              <span>2026 YKS Sıralama</span>
+              <strong>340.000</strong>
+            </div>
+          </article>
+        </div>
+
+        <div id="emptyState" class="empty-state hidden">
+          <i class="fa-solid fa-magnifying-glass"></i>
+          <h3>Aramanızla eşleşen program bulunamadı.</h3>
+          <p>Farklı bir anahtar kelime deneyebilir veya filtreleri sıfırlayabilirsiniz.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2026-2027 AKADEMİK TAKVİM -->
+    <section class="section section-alt" id="akademik-takvim">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow"><i class="fa-solid fa-calendar-days"></i> 2026–2027 Eğitim-Öğretim Yılı</span>
+            <h2 class="section-title">Akademik Takvim Özeti</h2>
+            <p class="section-desc">
+              Ön lisans ve lisans programları için güz ve bahar yarıyılı ders kayıt, sınav ve tatil dönemleri.
+            </p>
+          </div>
+          <a href="https://www.ktu.edu.tr/oidb/akademiktakvim" target="_blank" rel="noopener noreferrer" class="text-link">
+            Tam PDF Takvim <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+
+        <div class="table-wrap">
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Dönem</th>
+                <th>Akademik Süreç</th>
+                <th>Tarih Aralığı</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td><span class="term-pill">Güz Yarıyılı</span></td>
+                <td>Ders Kayıtları ve Danışman Onayları</td>
+                <td>14 – 18 Eylül 2026</td>
+              </tr>
+              <tr>
+                <td><span class="term-pill">Güz Yarıyılı</span></td>
+                <td>Derslerin Başlaması ve Bitişi (14 Hafta)</td>
+                <td>21 Eylül – 25 Aralık 2026</td>
+              </tr>
+              <tr>
+                <td><span class="term-pill">Güz Yarıyılı</span></td>
+                <td>Yarıyıl Sonu (Final) Sınavları</td>
+                <td>28 Aralık 2026 – 10 Ocak 2027</td>
+              </tr>
+              <tr>
+                <td><span class="term-pill">Güz Yarıyılı</span></td>
+                <td>Bütünleme Sınavları</td>
+                <td>18 – 24 Ocak 2027</td>
+              </tr>
+              <tr>
+                <td><span class="term-pill">Bahar Yarıyılı</span></td>
+                <td>Ders Kayıtları ve Derslerin Başlaması</td>
+                <td>08 – 15 Şubat 2027</td>
+              </tr>
+              <tr>
+                <td><span class="term-pill">Bahar Yarıyılı</span></td>
+                <td>Yarıyıl Sonu (Final) Sınavları</td>
+                <td>31 Mayıs – 13 Haziran 2027</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAİK AHMET BARUTÇU KÜTÜPHANESİ -->
+    <section class="section section-dark" id="kutuphane">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow"><i class="fa-solid fa-book-open-reader"></i> Bilgi Kaynakları</span>
+            <h2 class="section-title">Faik Ahmet Barutçu Kütüphanesi</h2>
+            <p class="section-desc">
+              Kanuni Yerleşkesi merkezinde yer alan kütüphanemiz; basılı koleksiyonu, uluslararası
+              akademik veri tabanları ve sessiz çalışma salonlarıyla araştırmacıların hizmetindedir.
+            </p>
+          </div>
+          <a href="https://www.ktu.edu.tr/library" target="_blank" rel="noopener noreferrer" class="text-link">
+            Katalog Tarama <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+
+        <div class="info-cards-grid">
+          <article class="info-card">
+            <div class="info-card-icon"><i class="fa-solid fa-clock"></i></div>
+            <h3>Çalışma Saatleri</h3>
+            <p>
+              Eğitim-öğretim döneminde hafta içi ve hafta sonu genişletilmiş çalışma saatleri; vize
+              ve final haftalarında ise 7/24 kesintisiz okuma salonu hizmeti sunulur.
+            </p>
+            <div class="info-card-meta">
+              <span>Sınav Haftaları</span>
+              <span>7/24 Açık</span>
+            </div>
+          </article>
+
+          <article class="info-card">
+            <div class="info-card-icon"><i class="fa-solid fa-database"></i></div>
+            <h3>Elektronik Veri Tabanları</h3>
+            <p>
+              IEEE Xplore, ScienceDirect, SpringerLink, Web of Science ve Scopus gibi uluslararası
+              bilimsel veri tabanlarına kampüs içi ve uzaktan erişim imkânı.
+            </p>
+            <div class="info-card-meta">
+              <span>Kampüs Dışı Erişim</span>
+              <span>Proxy / OpenAthens</span>
+            </div>
+          </article>
+
+          <article class="info-card">
+            <div class="info-card-icon"><i class="fa-solid fa-laptop-file"></i></div>
+            <h3>Grup &amp; Bireysel Çalışma</h3>
+            <p>
+              Ses yalıtımlı grup çalışma odaları, yüksek hızlı eduroam Wi-Fi altyapısı, bilgisayar
+              terminalleri ve engelli erişimine uygun okuma alanları.
+            </p>
+            <div class="info-card-meta">
+              <span>Konum</span>
+              <span>Kanuni Yerleşkesi</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ULUSLARARASI & DIŞ İLİŞKİLER (ERASMUS+) -->
+    <section class="section section-alt" id="uluslararasi">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow"><i class="fa-solid fa-earth-europe"></i> Küresel Ağ</span>
+            <h2 class="section-title">Uluslararası İlişkiler ve Erasmus+</h2>
+            <p class="section-desc">
+              105 farklı ülkeden uluslararası öğrencimiz ve Avrupa genelindeki üniversitelerle
+              imzalanan ikili anlaşmalarımızla dünyaya açılan bir kampüs.
+            </p>
+          </div>
+          <a href="https://www.ktu.edu.tr/digk" target="_blank" rel="noopener noreferrer" class="text-link">
+            Dış İlişkiler (DİGK) <i class="fa-solid fa-arrow-up-right-from-square"></i>
+          </a>
+        </div>
+
+        <div class="info-cards-grid">
+          <article class="info-card">
+            <div class="info-card-icon"><i class="fa-solid fa-plane-departure"></i></div>
+            <h3>Erasmus+ Öğrenim &amp; Staj</h3>
+            <p>
+              2025 döneminde 172 öğrencimiz Avrupa üniversitelerine eğitim ve staj hareketliliğiyle
+              gönderilmiş, 92 uluslararası misafir üniversitemizde ağırlanmıştır.
+            </p>
+            <div class="info-card-meta">
+              <span>Avrupa Ortaklıkları</span>
+              <span>Hibe Desteği</span>
+            </div>
+          </article>
+
+          <article class="info-card">
+            <div class="info-card-icon"><i class="fa-solid fa-passport"></i></div>
+            <h3>Uluslararası Öğrenci Kabulü</h3>
+            <p>
+              TR-YÖS ve uluslararası sınav sonuçlarıyla ön lisans, lisans ve lisansüstü programlara
+              başvuru, kayıt ve Türkçe hazırlık (TÖMER) rehberliği.
+            </p>
+            <div class="info-card-meta">
+              <span>105 Ülke</span>
+              <span>Çok Kültürlü Kampüs</span>
+            </div>
+          </article>
+
+          <article class="info-card">
+            <div class="info-card-icon"><i class="fa-solid fa-handshake-angle"></i></div>
+            <h3>Mevlana &amp; İkili İş Birlikleri</h3>
+            <p>
+              Orhun Değişim Programı ve uluslararası araştırma protokolleri aracılığıyla akademisyen
+              ve öğrenci değişimi ile ortak bilimsel projeler yürütülür.
+            </p>
+            <div class="info-card-meta">
+              <span>Ortak Projeler</span>
+              <span>Akademik Hareketlilik</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-about">
+          <a href="index.html" class="footer-logo-badge" aria-label="Karadeniz Teknik Üniversitesi Ana Sayfa">
+            <img src="img/ktu-logo-yatay.png" alt="Karadeniz Teknik Üniversitesi 1955 Resmi Logosu" class="footer-logo-img">
+          </a>
+          <p>
+            20 Mayıs 1955 tarihinde kurulan Karadeniz Teknik Üniversitesi; İstanbul ve Ankara dışında
+            kurulan ilk üniversite ve Türkiye'nin ikinci teknik üniversitesi olarak bilim, teknoloji ve
+            toplumsal katkı odaklı eğitimini sürdürmektedir.
+          </p>
+          <div class="social-links" aria-label="Resmi Sosyal Medya Hesapları">
+            <a href="https://www.instagram.com/tcktu1955" target="_blank" rel="noopener noreferrer" aria-label="KTÜ Resmi Instagram"><i class="fa-brands fa-instagram"></i></a>
+            <a href="https://x.com/tcktu1955" target="_blank" rel="noopener noreferrer" aria-label="KTÜ Resmi X"><i class="fa-brands fa-x-twitter"></i></a>
+            <a href="https://www.linkedin.com/school/ktu1955" target="_blank" rel="noopener noreferrer" aria-label="KTÜ Resmi LinkedIn"><i class="fa-brands fa-linkedin-in"></i></a>
+            <a href="https://www.youtube.com/tcktu1955" target="_blank" rel="noopener noreferrer" aria-label="KTÜ Resmi YouTube"><i class="fa-brands fa-youtube"></i></a>
+            <a href="https://www.facebook.com/tcktu1955" target="_blank" rel="noopener noreferrer" aria-label="KTÜ Resmi Facebook"><i class="fa-brands fa-facebook-f"></i></a>
+          </div>
+        </div>
+
+        <div class="footer-col">
+          <h3>Üniversitemiz</h3>
+          <ul class="footer-links">
+            <li><a href="kurumsal.html">Tarihçe &amp; Kuruluş</a></li>
+            <li><a href="kurumsal.html#misyon-vizyon">Misyon &amp; Vizyon</a></li>
+            <li><a href="index.html#sayilarla-ktu">Sayılarla KTÜ</a></li>
+            <li><a href="kurumsal.html#kalite">Kalite Komisyonu</a></li>
+            <li><a href="kurumsal.html#mezun">Mezunlarla İlişkiler</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>Akademik &amp; Hızlı Erişim</h3>
+          <ul class="footer-links">
+            <li><a href="programlar.html">Programını Bul</a></li>
+            <li><a href="programlar.html#akademik-takvim">Akademik Takvim</a></li>
+            <li><a href="programlar.html#kutuphane">Faik Ahmet Barutçu Kütüphanesi</a></li>
+            <li><a href="kurumsal.html#farabi">Farabi Hastanesi</a></li>
+            <li><a href="programlar.html#uluslararasi">Dış İlişkiler (Erasmus+)</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-col">
+          <h3>İletişim Bilgileri</h3>
+          <ul class="footer-contact-list">
+            <li>
+              <i class="fa-solid fa-location-dot"></i>
+              <span>Rektörlük Binası, Kanuni Yerleşkesi, 61080 Ortahisar / Trabzon</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-phone"></i>
+              <span>Santral: +90 462 377 30 00</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-headset"></i>
+              <span>Öğrenci İşleri: +90 462 377 33 77</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-envelope"></i>
+              <span>kik@ktu.edu.tr | oidb@ktu.edu.tr</span>
+            </li>
+            <li>
+              <i class="fa-solid fa-shield-halved"></i>
+              <span>KEP: karadenizteknikuniversitesi@hs01.kep.tr</span>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2026 Karadeniz Teknik Üniversitesi. Web Tasarımı Dersi Projesi kapsamında hazırlanmıştır.</p>
+        <p>Kanuni Yerleşkesi • Ortahisar, Trabzon</p>
+      </div>
+    </div>
+  </footer>
+  <script src="js/main.js"></script>
+</body>
+</html>

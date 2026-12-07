@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+  <defs>
+    <linearGradient id="h3" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#13293D"/>
+      <stop offset="100%" stop-color="#247BA0"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="url(#h3)"/>
+  <g fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="2.5">
+    <polygon points="400,70 530,135 400,200 270,135"/>
+    <path d="M315 160 V245 Q400 290 485 245 V160"/>
+    <line x1="530" y1="135" x2="530" y2="235"/>
+  </g>
+  <text x="64" y="430" fill="#FFFFFF" font-family="sans-serif" font-size="28" font-weight="700">ÖĞRENCİ &amp; TEKNOFEST</text>
+  <text x="64" y="462" fill="#C8A24A" font-family="sans-serif" font-size="16" font-weight="600">Proje Takımları ve Yenilikçi Atölyeler</text>
+</svg>
