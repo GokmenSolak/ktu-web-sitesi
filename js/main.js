@@ -17,15 +17,39 @@ document.addEventListener('DOMContentLoaded', () => {
   initBannerInteractiveCanvas();
 });
 
+/* Yardımcı: Açık tüm alt menüleri kapat */
+function closeAllDropdowns() {
+  document.querySelectorAll('.nav-item.dropdown-open').forEach((item) => {
+    item.classList.remove('dropdown-open');
+    const trigger = item.querySelector('.dropdown-trigger');
+    if (trigger) trigger.setAttribute('aria-expanded', 'false');
+  });
+}
+
 /* 1. Mobil Hamburger Menü */
 function initMobileMenu() {
   const toggleBtn = document.getElementById('menuToggle');
   const nav = document.getElementById('mainNav');
+  const header = document.querySelector('.site-header');
   if (!toggleBtn || !nav) return;
 
-  toggleBtn.addEventListener('click', () => {
+  const closeMobileDrawer = () => {
+    nav.classList.remove('open');
+    if (header) header.classList.remove('menu-open');
+    toggleBtn.setAttribute('aria-expanded', 'false');
+    closeAllDropdowns();
+    const icon = toggleBtn.querySelector('i');
+    if (icon) icon.className = 'fa-solid fa-bars';
+  };
+
+  toggleBtn.addEventListener('click', (e) => {
+    e.stopPropagation();
     const isOpen = nav.classList.toggle('open');
+    if (header) header.classList.toggle('menu-open', isOpen);
     toggleBtn.setAttribute('aria-expanded', String(isOpen));
+    if (!isOpen) {
+      closeAllDropdowns();
+    }
     const icon = toggleBtn.querySelector('i');
     if (icon) {
       icon.className = isOpen ? 'fa-solid fa-xmark' : 'fa-solid fa-bars';
@@ -33,18 +57,20 @@ function initMobileMenu() {
   });
 
   nav.querySelectorAll('.dropdown-menu a, .nav-direct-link, .nav-cta').forEach((link) => {
-    link.addEventListener('click', () => {
-      nav.classList.remove('open');
-      toggleBtn.setAttribute('aria-expanded', 'false');
-      document.querySelectorAll('.nav-item.dropdown-open').forEach((item) => {
-        item.classList.remove('dropdown-open');
-        const trigger = item.querySelector('.dropdown-trigger');
-        if (trigger) trigger.setAttribute('aria-expanded', 'false');
-      });
-      const icon = toggleBtn.querySelector('i');
-      if (icon) icon.className = 'fa-solid fa-bars';
-    });
+    link.addEventListener('click', closeMobileDrawer);
   });
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') {
+      closeMobileDrawer();
+    }
+  });
+
+  window.addEventListener('resize', () => {
+    if (window.innerWidth > 980 && nav.classList.contains('open')) {
+      closeMobileDrawer();
+    }
+  }, { passive: true });
 }
 
 /* 2. Açılır (Dropdown) Menü Kontrolü (Mobil & Klavye Erişilebilirliği) */
@@ -55,16 +81,14 @@ function initDropdownMenus() {
   dropdownTriggers.forEach((btn) => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
+      e.stopPropagation();
       const parentItem = btn.closest('.nav-item');
-      const isOpen = parentItem.classList.contains('dropdown-open');
+      if (!parentItem) return;
 
-      document.querySelectorAll('.nav-item.dropdown-open').forEach((item) => {
-        item.classList.remove('dropdown-open');
-        const trigger = item.querySelector('.dropdown-trigger');
-        if (trigger) trigger.setAttribute('aria-expanded', 'false');
-      });
+      const wasOpen = parentItem.classList.contains('dropdown-open');
+      closeAllDropdowns();
 
-      if (!isOpen) {
+      if (!wasOpen) {
         parentItem.classList.add('dropdown-open');
         btn.setAttribute('aria-expanded', 'true');
       }
@@ -73,11 +97,7 @@ function initDropdownMenus() {
 
   document.addEventListener('click', (e) => {
     if (!e.target.closest('.has-dropdown')) {
-      document.querySelectorAll('.nav-item.dropdown-open').forEach((item) => {
-        item.classList.remove('dropdown-open');
-        const trigger = item.querySelector('.dropdown-trigger');
-        if (trigger) trigger.setAttribute('aria-expanded', 'false');
-      });
+      closeAllDropdowns();
     }
   });
 }
