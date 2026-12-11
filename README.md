@@ -34,9 +34,11 @@ Bu proje, **Web Tasarımı** dersi kapsamında Karadeniz Teknik Üniversitesi (K
 │   ├── haber-2.svg          # Haber görseli 2
 │   ├── haber-3.svg          # Haber görseli 3
 │   ├── tarihce-1955.svg     # 1955 Kuruluş Kanunu görseli
-│   └── hex-pattern.svg      # Açık bölümler için silik altıgen (arı peteği) doku
+│   ├── hex-pattern.svg      # Açık bölümler için silik altıgen (arı peteği) doku
+│   └── kampus-video-poster.jpg # Kampüs tanıtım videosu kapak görseli
 └── video/
-    └── ktu-hero.mp4         # Yerel Hero tanıtım videosu (22,99 MB, 1080p H264)
+    ├── ktu-hero.mp4         # Yerel Hero tanıtım videosu (22,99 MB, 1080p H264)
+    └── kampus-tanitim.mp4   # Kampüs Tanıtım Videosu (22,19 MB, 720p H264)
 ```
 
 ## Sayfa Yapısı ve Özellikler
@@ -50,7 +52,7 @@ Bu proje, **Web Tasarımı** dersi kapsamında Karadeniz Teknik Üniversitesi (K
   - Açık bölümlerde silik altıgen arı peteği dokusu (`img/hex-pattern.svg`), alternatif bölümlerde yumuşak buz mavisi/gri (`#EAF0F7`) zemin ve her alt sayfada bir **koyu lacivert kurumsal vurgu şeridi** (*Kalite Komisyonu, Kütüphane, Haftalık Yemek Listesi*) kullanılarak okunabilirlik ve görsel kontrast güçlendirilmiştir.
 - **`index.html` (Ana Sayfa):**
   - **Zorunlu bölümler:** Resmi KTÜ amblemli Header ve açılır menü; tam ekran döngülü Hero Video (`autoplay muted loop playsinline`, `poster="img/hero-poster.jpg"`), videoyu gölgelemeyen sade sol-alt metin yerleşimi ve aşağı kaydırdıkça *Sayılarla KTÜ* bölümünün arka planına geçip ardından kademeli kaybolan geçişli video katmanı; KTÜ 1955 yatay logolu Footer (iletişim bilgileri ve doğrulanmış resmi sosyal medya hesapları).
-  - **Seçmeli bölümler (5 adet):** Hızlı Erişim Şeridi, Öne Çıkan Odak Alanları Vitrini, Sayılarla KTÜ (4 Aralık 2026 güncel resmi istatistikleri ve `IntersectionObserver` sayaç animasyonu), Haberler & Duyurular, Kampüste Yaşam (KTÜ Merkez Kanuni Kampüsü Haritası ve tam boyut önizleme).
+  - **Seçmeli bölümler (5 adet):** Hızlı Erişim Şeridi, Öne Çıkan Odak Alanları Vitrini, Sayılarla KTÜ (4 Aralık 2026 güncel resmi istatistikleri ve `IntersectionObserver` sayaç animasyonu), Haberler & Duyurular, Kampüste Yaşam (KTÜ Merkez Kanuni Kampüsü Haritası, tam boyut önizleme ve altında yer alan **Kampüs Tanıtım Videosu** oynatıcısı).
 - **`kurumsal.html` (Alt Sayfa 1 – Kurumsal Tanıtım):**
   - 1955 kuruluş tarihçesi, Misyon & Vizyon, kronolojik zaman çizelgesi, **Kalite Komisyonu ve Akreditasyon** (koyu vurgu şeridi; YÖKAK, MÜDEK, FEDEK, TEPDAD), **Mezunlarla İlişkiler** ve **KTÜ Farabi Hastanesi** tanıtım bölümleri.
 - **`programlar.html` (Alt Sayfa 2 – Arama & Filtreleme):**
@@ -69,6 +71,7 @@ Bu proje, **Web Tasarımı** dersi kapsamında Karadeniz Teknik Üniversitesi (K
 
 ## Kullanılan Yapay Zekâ Araçları (Etik Beyan)
 - **Google Gemini:** Proje klasör mimarisinin planlanması, semantik HTML5 iskeletinin, harici CSS (Flexbox/Grid, responsive kırılım noktaları, görsel kontrast/doku ve açılır menü) tasarım sisteminin, Vanilla JavaScript etkileşimlerinin (mobil menü, kaydırmalı video geçişi, sayaç animasyonu, canlı program filtreleme, form doğrulama, SSS akordeonu, alt sayfa bannerlarında imleci takip eden HTML5 Canvas geometrik ağ + tıklama dalgası efekti ve sıfırdan yazılan Erişilebilirlik Paneli) ve yardımcı vektörel SVG görsellerinin oluşturulmasında destek aracı olarak kullanılmıştır. Üretilen tüm kodlar grup üyeleri tarafından incelenmiş, KTÜ resmi verilerine göre doğrulanmış ve sunumda açıklanabilecek şekilde özümsenmiştir.
+- **Claude Code & FFmpeg:** Yalnızca ana sayfadaki **Kampüs Tanıtım Videosu**nun (`video/kampus-tanitim.mp4`) düzenlenmesi, kurgulanması ve web uyumlu formata dönüştürülmesi (video editi) için kullanılmıştır; web sitesinin HTML, CSS ve JavaScript kodlarında kullanılmamıştır.
 
 ## Kullanılan Kütüphaneler
 - **Google Fonts:** `Plus Jakarta Sans` ve `Playfair Display` yazı tipleri.
@@ -76,6 +79,7 @@ Bu proje, **Web Tasarımı** dersi kapsamında Karadeniz Teknik Üniversitesi (K
 
 ## Video, Görsel ve Veri Kaynakları
 - **Hero Videosu (`video/ktu-hero.mp4`):** *KTÜ | Kampüs Turu | 4K* — KTÜ TV (Karadeniz Teknik Üniversitesi Kurumsal İletişim Koordinatörlüğü Radyo/TV Birimi), [https://www.youtube.com/watch?v=asuHZ8T4mT0](https://www.youtube.com/watch?v=asuHZ8T4mT0) (Yönerge gereği YouTube'dan gömülmemiş, yerel MP4 dosyası olarak 25 MB altında projeye entegre edilmiştir).
+- **Kampüs Tanıtım Videosu (`video/kampus-tanitim.mp4`):** Ana sayfadaki Kanuni Yerleşkesi bölümü için **Claude Code** ve **FFmpeg** aracı kullanılarak düzenlenmiş ve 25 MB altında (22,19 MB, 720p H.264) yerel MP4 dosyası olarak projeye entegre edilmiştir.
 - **Görseller (`img/`):** Resmi KTÜ amblemi (`ktu-amblem.png`), resmi KTÜ 1955 yatay logosu (`ktu-logo-yatay.png`), KTÜ Merkez Kanuni Kampüsü Haritası (`kanuni-kampus.jpg`), videodan üretilen açılış posteri (`hero-poster.jpg`) ve haber/tarihçe vektörel SVG görselleri.
 - **Resmi İstatistikler:** [sayilarla.ktu.edu.tr](https://sayilarla.ktu.edu.tr/) (Son güncelleme: 4 Aralık 2026) ve KTÜ birim verileri (12 Fakülte, 6 Enstitü, 1 Yüksekokul, 8 MYO).
 - **Resmi Kurumsal Bağlantılar & Sosyal Medya:** `ktu.edu.tr`, `ktu.edu.tr/kik`, `bys.ktu.edu.tr`, `ubys.ktu.edu.tr`, `ktu.edu.tr/library`, `ktu.edu.tr/farabi`, `ktu.edu.tr/oidb`, `ktu.edu.tr/sks/yemeklistesi`, `ktu.edu.tr/digk`, `ktu.edu.tr/kalite`, `ktu.edu.tr/mezun` ve resmi `@tcktu1955` sosyal medya hesapları.
