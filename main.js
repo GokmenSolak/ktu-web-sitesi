@@ -5,17 +5,29 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-  initMobileMenu();
-  initDropdownMenus();
-  initStickyHeader();
-  initHeroVideoToggle();
-  initVideoScrollTransition();
-  initCounters();
-  initProgramFilter();
-  initContactForm();
-  initFaqAccordion();
-  initBannerInteractiveCanvas();
-  initAccessibilityPanel();
+  const initializers = [
+    initMobileMenu,
+    initDropdownMenus,
+    initStickyHeader,
+    initHeroVideoToggle,
+    initVideoScrollTransition,
+    initCounters,
+    initProgramFilter,
+    initContactForm,
+    initFaqAccordion,
+    initBannerInteractiveCanvas,
+    initAccessibilityPanel
+  ];
+
+  initializers.forEach((fn) => {
+    try {
+      fn();
+    } catch (err) {
+      if (window.console && typeof console.error === 'function') {
+        console.error('KTU UI init error:', fn.name, err);
+      }
+    }
+  });
 });
 
 /* Yardımcı: Açık tüm alt menüleri kapat */
@@ -267,29 +279,38 @@ function initProgramFilter() {
     }
   };
 
+  const resetViewportScroll = () => {
+    if (!viewport) return;
+    viewport.scrollTop = 0;
+  };
+
   scoreTabs.forEach((tab) => {
-    tab.addEventListener('click', () => {
+    tab.addEventListener('click', (e) => {
+      e.preventDefault();
       const targetScore = tab.getAttribute('data-score-tab') || 'all';
-      scoreSelect.value = targetScore;
+      if (scoreSelect) scoreSelect.value = targetScore;
       applyFilters();
-      if (viewport) viewport.scrollTo({ top: 0, behavior: 'smooth' });
+      resetViewportScroll();
     });
   });
 
   searchInput.addEventListener('input', applyFilters);
-  facultySelect.addEventListener('change', applyFilters);
-  scoreSelect.addEventListener('change', () => {
-    applyFilters();
-    if (viewport) viewport.scrollTo({ top: 0, behavior: 'smooth' });
-  });
+  if (facultySelect) facultySelect.addEventListener('change', applyFilters);
+  if (scoreSelect) {
+    scoreSelect.addEventListener('change', () => {
+      applyFilters();
+      resetViewportScroll();
+    });
+  }
 
   if (resetBtn) {
-    resetBtn.addEventListener('click', () => {
+    resetBtn.addEventListener('click', (e) => {
+      e.preventDefault();
       searchInput.value = '';
-      facultySelect.value = 'all';
-      scoreSelect.value = 'all';
+      if (facultySelect) facultySelect.value = 'all';
+      if (scoreSelect) scoreSelect.value = 'all';
       applyFilters();
-      if (viewport) viewport.scrollTo({ top: 0, behavior: 'smooth' });
+      resetViewportScroll();
     });
   }
 
@@ -1061,7 +1082,11 @@ function initAccessibilityPanel() {
     }
   };
 
-  fab.addEventListener('click', () => setDrawerOpen(!drawer.classList.contains('open')));
+  fab.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setDrawerOpen(!drawer.classList.contains('open'));
+  });
   backdrop.addEventListener('click', () => setDrawerOpen(false));
   drawer.querySelector('#a11yCloseX').addEventListener('click', () => setDrawerOpen(false));
   drawer.querySelector('#a11yCloseBtn').addEventListener('click', () => setDrawerOpen(false));

@@ -2822,30 +2822,7 @@ html.a11y-tts-active main li:hover {
   cursor: pointer;
 }
 
-@media (max-width: 600px) {
-  .a11y-fab {
-    top: auto;
-    bottom: 5.2rem;
-    transform: none;
-    width: 44px;
-    height: 48px;
-    font-size: 1.2rem;
-  }
-  .a11y-drawer {
-    width: 100vw;
-    max-width: 100%;
-  }
-  .a11y-body {
-    padding: 0.85rem 0.95rem 1.1rem;
-  }
-  .a11y-card-btn {
-    padding: 0.72rem 0.45rem;
-    font-size: 0.78rem;
-  }
-  .a11y-footer {
-    padding: 0.75rem 0.95rem;
-  }
-}
+
 
 
 /* ==========================================================================
@@ -3028,32 +3005,124 @@ html.a11y-dark-mode .score-group-header h2 {
   color: #F1F5F9;
 }
 
+/* Mobil dokunma hassasiyeti ve iç ikon/rozet koruması */
+.a11y-fab,
+.a11y-card-btn,
+.a11y-compact-btn,
+.a11y-tab,
+.a11y-reset-btn,
+.a11y-close-btn,
+.a11y-close-x,
+.score-tab,
+.menu-toggle,
+.dropdown-trigger,
+.faq-question,
+.btn {
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.a11y-fab i,
+.a11y-fab-badge,
+.a11y-card-btn > *,
+.score-tab-badge,
+.score-tab i {
+  pointer-events: none;
+}
+
+
+/* ==========================================================================
+   MOBİL SON İNCE AYARLAR (ERİŞİLEBİLİRLİK PANELİ & PROGRAM SEKMELERİ)
+   ========================================================================== */
+@media (max-width: 768px) {
+  .a11y-fab {
+    top: auto;
+    bottom: calc(5.25rem + env(safe-area-inset-bottom, 0px));
+    right: 0;
+    transform: none;
+    width: 48px;
+    height: 50px;
+    z-index: 1450;
+    font-size: 1.25rem;
+  }
+
+  .a11y-fab:hover,
+  .a11y-fab:focus-visible {
+    width: 50px;
+  }
+
+  .a11y-drawer {
+    width: 100vw;
+    max-width: 100%;
+  }
+
+  .a11y-body {
+    padding: 0.9rem 1rem 1.2rem;
+  }
+
+  .a11y-card-btn {
+    padding: 0.75rem 0.5rem;
+    font-size: 0.8rem;
+  }
+
+  .a11y-footer {
+    padding: 0.8rem 1rem calc(0.85rem + env(safe-area-inset-bottom, 0px));
+  }
+}
+
 @media (max-width: 600px) {
   .score-tabs {
-    flex-wrap: nowrap;
-    overflow-x: auto;
-    -webkit-overflow-scrolling: touch;
-    padding-bottom: 0.35rem;
-    scrollbar-width: none;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.45rem;
+    margin-bottom: 1rem;
   }
-  .score-tabs::-webkit-scrollbar {
-    display: none;
-  }
+
   .score-tab {
-    flex: 0 0 auto;
-    padding: 0.52rem 0.85rem;
+    flex: 1 1 calc(50% - 0.45rem);
+    justify-content: space-between;
+    padding: 0.6rem 0.8rem;
     font-size: 0.82rem;
+    border-radius: 10px;
   }
+
+  .score-tab[data-score-tab="all"] {
+    flex: 1 1 100%;
+    justify-content: center;
+  }
+
+  .results-meta {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.35rem;
+  }
+
   .programs-scroll-viewport {
-    max-height: 500px;
-    padding: 1rem;
-    gap: 1.5rem;
+    max-height: 58vh;
+    min-height: 320px;
+    padding: 0.95rem;
+    gap: 1.4rem;
   }
+
+  .score-group-header {
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
   .score-group-header h2 {
+    font-size: 0.98rem;
+  }
+
+  .program-card {
+    padding: 1.15rem;
+  }
+
+  .program-card h3 {
     font-size: 1rem;
   }
+
   .programs-scroll-hint {
-    font-size: 0.75rem;
-    padding: 0.65rem 0.85rem;
+    font-size: 0.76rem;
+    padding: 0.68rem 0.85rem;
   }
 }
