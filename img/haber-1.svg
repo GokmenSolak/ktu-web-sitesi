@@ -1,19 +1,28 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 450" fill="none">
   <defs>
-    <linearGradient id="h1" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#0B2545"/>
-      <stop offset="100%" stop-color="#007791"/>
+    <linearGradient id="bg1" x1="0" y1="0" x2="800" y2="450" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F2F7FB"/>
     </linearGradient>
   </defs>
-  <rect width="800" height="500" fill="url(#h1)"/>
-  <circle cx="640" cy="120" r="160" fill="rgba(200,162,74,0.14)"/>
-  <g stroke="rgba(255,255,255,0.22)" stroke-width="2" fill="none">
-    <rect x="80" y="90" width="220" height="140" rx="12"/>
-    <rect x="140" y="150" width="240" height="150" rx="12"/>
-    <line x1="80" y1="360" x2="720" y2="360"/>
-    <circle cx="580" cy="250" r="72"/>
-    <circle cx="580" cy="250" r="36"/>
+  <rect width="800" height="450" fill="url(#bg1)"/>
+  <circle cx="670" cy="85" r="170" fill="#007791" fill-opacity="0.06"/>
+  <circle cx="110" cy="390" r="140" fill="#0B2545" fill-opacity="0.04"/>
+  <!-- Minimalist white chart card with navy/teal accents -->
+  <g transform="translate(435, 110)">
+    <rect x="0" y="0" width="300" height="225" rx="18" fill="#FFFFFF" stroke="#D9E5F0" stroke-width="1.5"/>
+    <rect x="28" y="142" width="30" height="54" rx="6" fill="#DCEAF4"/>
+    <rect x="76" y="110" width="30" height="86" rx="6" fill="#B7D7EA"/>
+    <rect x="124" y="82" width="30" height="114" rx="6" fill="#007791" fill-opacity="0.72"/>
+    <rect x="172" y="56" width="30" height="140" rx="6" fill="#007791"/>
+    <rect x="220" y="34" width="30" height="162" rx="6" fill="#0B2545"/>
+    <path d="M43 128 L91 98 L139 72 L187 48 L235 26" stroke="#C8A24A" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="235" cy="26" r="5.5" fill="#FFFFFF" stroke="#007791" stroke-width="2.5"/>
   </g>
-  <text x="64" y="430" fill="#FFFFFF" font-family="sans-serif" font-size="28" font-weight="700">SAYILARLA KTÜ</text>
-  <text x="64" y="462" fill="#C8A24A" font-family="sans-serif" font-size="16" font-weight="600">Kurumsal Veri ve İstatistik Portalı</text>
+  <!-- Clean left typography -->
+  <rect x="56" y="122" width="46" height="4" rx="2" fill="#007791"/>
+  <text x="56" y="162" fill="#007791" font-family="system-ui, -apple-system, sans-serif" font-size="16" font-weight="700" letter-spacing="2.5">SAYILARLA KTÜ</text>
+  <text x="56" y="216" fill="#0B2545" font-family="system-ui, -apple-system, sans-serif" font-size="40" font-weight="800">2026 VERİ</text>
+  <text x="56" y="262" fill="#0B2545" font-family="system-ui, -apple-system, sans-serif" font-size="40" font-weight="800">PORTALI</text>
+  <text x="56" y="308" fill="#52647A" font-family="system-ui, -apple-system, sans-serif" font-size="17" font-weight="500">12 Fakülte • 33.400+ Öğrenci • Ar-Ge</text>
 </svg>

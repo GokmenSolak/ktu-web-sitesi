@@ -1,16 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 360" fill="none">
   <defs>
-    <linearGradient id="h3" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#13293D"/>
-      <stop offset="100%" stop-color="#247BA0"/>
+    <linearGradient id="bg3" x1="0" y1="0" x2="640" y2="360" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#F2F7FB"/>
     </linearGradient>
   </defs>
-  <rect width="800" height="500" fill="url(#h3)"/>
-  <g fill="none" stroke="rgba(255,255,255,0.24)" stroke-width="2.5">
-    <polygon points="400,70 530,135 400,200 270,135"/>
-    <path d="M315 160 V245 Q400 290 485 245 V160"/>
-    <line x1="530" y1="135" x2="530" y2="235"/>
+  <rect width="640" height="360" fill="url(#bg3)"/>
+  <g stroke="#007791" stroke-opacity="0.34" stroke-width="1.6" fill="#007791" fill-opacity="0.04">
+    <polygon points="500,88 546,114 546,166 500,192 454,166 454,114"/>
+    <polygon points="546,166 592,192 592,244 546,270 500,244 500,192"/>
+    <polygon points="454,166 500,192 500,244 454,270 408,244 408,192"/>
   </g>
-  <text x="64" y="430" fill="#FFFFFF" font-family="sans-serif" font-size="28" font-weight="700">ÖĞRENCİ &amp; TEKNOFEST</text>
-  <text x="64" y="462" fill="#C8A24A" font-family="sans-serif" font-size="16" font-weight="600">Proje Takımları ve Yenilikçi Atölyeler</text>
+  <circle cx="500" cy="140" r="8" fill="#0B2545"/>
+  <circle cx="546" cy="218" r="7" fill="#007791"/>
+  <circle cx="454" cy="218" r="7" fill="#C8A24A"/>
+  <rect x="44" y="96" width="40" height="4" rx="2" fill="#007791"/>
+  <text x="44" y="130" fill="#007791" font-family="system-ui, sans-serif" font-size="14" font-weight="700" letter-spacing="2">AR-GE &amp; TEKNOLOJİ</text>
+  <text x="44" y="180" fill="#0B2545" font-family="system-ui, sans-serif" font-size="32" font-weight="800">ÖĞRENCİ PROJE</text>
+  <text x="44" y="218" fill="#0B2545" font-family="system-ui, sans-serif" font-size="32" font-weight="800">TAKIMLARI</text>
+  <text x="44" y="256" fill="#52647A" font-family="system-ui, sans-serif" font-size="15.5" font-weight="500">Yapay Zekâ • Siber Güvenlik • Otonom Sistemler</text>
 </svg>
