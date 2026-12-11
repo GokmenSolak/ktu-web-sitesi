@@ -145,25 +145,26 @@
           <div class="form-group">
             <label for="facultyFilter">Fakülte</label>
             <select id="facultyFilter" class="form-control">
-              <option value="all">Tüm Fakülteler</option>
+              <option value="all">Tüm Fakülteler (12 Fakülte)</option>
               <option value="Diş Hekimliği Fakültesi">Diş Hekimliği Fakültesi</option>
               <option value="Eczacılık Fakültesi">Eczacılık Fakültesi</option>
               <option value="Edebiyat Fakültesi">Edebiyat Fakültesi</option>
               <option value="Fen Fakültesi">Fen Fakültesi</option>
+              <option value="İktisadi ve İdari Bilimler Fakültesi">İktisadi ve İdari Bilimler Fakültesi</option>
               <option value="Mimarlık Fakültesi">Mimarlık Fakültesi</option>
               <option value="Mühendislik Fakültesi">Mühendislik Fakültesi</option>
+              <option value="Of Teknoloji Fakültesi">Of Teknoloji Fakültesi</option>
               <option value="Orman Fakültesi">Orman Fakültesi</option>
               <option value="Sağlık Bilimleri Fakültesi">Sağlık Bilimleri Fakültesi</option>
               <option value="Sürmene Deniz Bilimleri Fakültesi">Sürmene Deniz Bilimleri Fakültesi</option>
               <option value="Tıp Fakültesi">Tıp Fakültesi</option>
-              <option value="İktisadi ve İdari Bilimler Fakültesi">İktisadi ve İdari Bilimler Fakültesi</option>
             </select>
           </div>
 
           <div class="form-group">
             <label for="scoreFilter">Puan Türü</label>
             <select id="scoreFilter" class="form-control">
-              <option value="all">Tümü</option>
+              <option value="all">Tümü (61)</option>
               <option value="SAY">SAY (Sayısal)</option>
               <option value="EA">EA (Eşit Ağırlık)</option>
               <option value="SÖZ">SÖZ (Sözel)</option>
@@ -176,291 +177,940 @@
           </button>
         </div>
 
+        <div class="score-tabs" role="tablist" aria-label="Puan Türüne Göre Bölümler">
+          <button type="button" class="score-tab active" role="tab" aria-selected="true" data-score-tab="all">
+            Tümü <span class="score-tab-badge" data-tab-count="all">61</span>
+          </button>
+          <button type="button" class="score-tab" role="tab" aria-selected="false" data-score-tab="SAY">
+            Sayısal (SAY) <span class="score-tab-badge" data-tab-count="SAY">43</span>
+          </button>
+          <button type="button" class="score-tab" role="tab" aria-selected="false" data-score-tab="EA">
+            Eşit Ağırlık (EA) <span class="score-tab-badge" data-tab-count="EA">14</span>
+          </button>
+          <button type="button" class="score-tab" role="tab" aria-selected="false" data-score-tab="SÖZ">
+            Sözel (SÖZ) <span class="score-tab-badge" data-tab-count="SÖZ">2</span>
+          </button>
+          <button type="button" class="score-tab" role="tab" aria-selected="false" data-score-tab="DİL">
+            Yabancı Dil (DİL) <span class="score-tab-badge" data-tab-count="DİL">2</span>
+          </button>
+        </div>
+
         <div class="results-meta">
-          <strong id="resultsCount">21 program listeleniyor</strong>
-          <span>Kaynak: <a href="https://www.ktu.edu.tr/oidb" target="_blank" rel="noopener noreferrer" class="text-link">KTÜ Öğrenci İşleri Daire Başkanlığı</a></span>
+          <strong id="resultsCount">61 program listeleniyor</strong>
+          <span>Kaynak: <a href="https://www.ktu.edu.tr/oidb" target="_blank" rel="noopener noreferrer" class="text-link">KTÜ ÖİDB &amp; YÖK Atlas</a></span>
         </div>
 
-        <div class="programs-grid" id="programsGrid">
-          <article class="program-card" data-name="Yönetim Bilişim Sistemleri" data-faculty="İktisadi ve İdari Bilimler Fakültesi" data-score="EA">
-            <div class="program-badges">
-              <span class="badge badge-score">EA</span>
-              <span class="badge badge-lang">Türkçe</span>
-              <span class="badge badge-duration">4 Yıl</span>
+        <div class="programs-scroll-shell">
+          <div class="programs-scroll-viewport" id="programsGrid" tabindex="0" aria-label="Kaydırılabilir Lisans Programları Listesi">
+          <div class="score-group" data-score-group="SAY">
+            <div class="score-group-header">
+              <div class="score-group-title">
+                <span class="score-group-icon"><i class="fa-solid fa-atom" aria-hidden="true"></i></span>
+                <h2>Sayısal (SAY) Bölümleri</h2>
+              </div>
+              <span class="score-group-count" data-group-count="SAY">43 Program</span>
             </div>
-            <h3>Yönetim Bilişim Sistemleri</h3>
-            <p class="program-faculty">İktisadi ve İdari Bilimler Fakültesi</p>
-            <div class="program-info">
-              <span>2026 YKS Sıralama</span>
-              <strong>74.214</strong>
-            </div>
-          </article>
-          <article class="program-card" data-name="Bilgisayar Mühendisliği" data-faculty="Mühendislik Fakültesi" data-score="SAY">
-            <div class="program-badges">
-              <span class="badge badge-score">SAY</span>
-              <span class="badge badge-lang">Türkçe</span>
-              <span class="badge badge-duration">4 Yıl</span>
-            </div>
-            <h3>Bilgisayar Mühendisliği</h3>
-            <p class="program-faculty">Mühendislik Fakültesi</p>
-            <div class="program-info">
-              <span>2026 YKS Sıralama</span>
-              <strong>85.774</strong>
-            </div>
-          </article>
-          <article class="program-card" data-name="Yapay Zekâ ve Veri Mühendisliği" data-faculty="Mühendislik Fakültesi" data-score="SAY">
-            <div class="program-badges">
-              <span class="badge badge-score">SAY</span>
-              <span class="badge badge-lang">%100 İngilizce</span>
-              <span class="badge badge-duration">4 Yıl</span>
-            </div>
-            <h3>Yapay Zekâ ve Veri Mühendisliği</h3>
-            <p class="program-faculty">Mühendislik Fakültesi</p>
-            <div class="program-info">
-              <span>2026 YKS Sıralama</span>
-              <strong>68.578</strong>
-            </div>
-          </article>
-          <article class="program-card" data-name="Yazılım Mühendisliği" data-faculty="Mühendislik Fakültesi" data-score="SAY">
-            <div class="program-badges">
-              <span class="badge badge-score">SAY</span>
-              <span class="badge badge-lang">%100 İngilizce</span>
-              <span class="badge badge-duration">4 Yıl</span>
-            </div>
-            <h3>Yazılım Mühendisliği</h3>
-            <p class="program-faculty">Mühendislik Fakültesi</p>
-            <div class="program-info">
-              <span>2026 YKS Sıralama</span>
-              <strong>105.947</strong>
-            </div>
-          </article>
-          <article class="program-card" data-name="Elektrik-Elektronik Mühendisliği" data-faculty="Mühendislik Fakültesi" data-score="SAY">
-            <div class="program-badges">
-              <span class="badge badge-score">SAY</span>
-              <span class="badge badge-lang">%100 İngilizce</span>
-              <span class="badge badge-duration">4 Yıl</span>
-            </div>
-            <h3>Elektrik-Elektronik Mühendisliği</h3>
-            <p class="program-faculty">Mühendislik Fakültesi</p>
-            <div class="program-info">
-              <span>2026 YKS Sıralama</span>
-              <strong>58.415</strong>
-            </div>
-          </article>
-          <article class="program-card" data-name="Endüstri Mühendisliği" data-faculty="Mühendislik Fakültesi" data-score="SAY">
-            <div class="program-badges">
-              <span class="badge badge-score">SAY</span>
-              <span class="badge badge-lang">Türkçe</span>
-              <span class="badge badge-duration">4 Yıl</span>
-            </div>
-            <h3>Endüstri Mühendisliği</h3>
-            <p class="program-faculty">Mühendislik Fakültesi</p>
-            <div class="program-info">
-              <span>2026 YKS Sıralama</span>
-              <strong>94.576</strong>
-            </div>
-          </article>
-          <article class="program-card" data-name="Makine Mühendisliği" data-faculty="Mühendislik Fakültesi" data-score="SAY">
-            <div class="program-badges">
-              <span class="badge badge-score">SAY</span>
-              <span class="badge badge-lang">Türkçe</span>
-              <span class="badge badge-duration">4 Yıl</span>
-            </div>
-            <h3>Makine Mühendisliği</h3>
-            <p class="program-faculty">Mühendislik Fakültesi</p>
-            <div class="program-info">
-              <span>2026 YKS Sıralama</span>
-              <strong>89.745</strong>
-            </div>
-          </article>
-          <article class="program-card" data-name="Tıp" data-faculty="Tıp Fakültesi" data-score="SAY">
-            <div class="program-badges">
-              <span class="badge badge-score">SAY</span>
-              <span class="badge badge-lang">Türkçe</span>
-              <span class="badge badge-duration">6 Yıl</span>
-            </div>
-            <h3>Tıp</h3>
-            <p class="program-faculty">Tıp Fakültesi</p>
-            <div class="program-info">
-              <span>2026 YKS Sıralama</span>
-              <strong>12.455</strong>
-            </div>
-          </article>
-          <article class="program-card" data-name="Diş Hekimliği" data-faculty="Diş Hekimliği Fakültesi" data-score="SAY">
-            <div class="program-badges">
-              <span class="badge badge-score">SAY</span>
-              <span class="badge badge-lang">Türkçe</span>
-              <span class="badge badge-duration">5 Yıl</span>
-            </div>
-            <h3>Diş Hekimliği</h3>
-            <p class="program-faculty">Diş Hekimliği Fakültesi</p>
-            <div class="program-info">
-              <span>2026 YKS Sıralama</span>
-              <strong>30.749</strong>
-            </div>
-          </article>
-          <article class="program-card" data-name="Eczacılık" data-faculty="Eczacılık Fakültesi" data-score="SAY">
-            <div class="program-badges">
-              <span class="badge badge-score">SAY</span>
-              <span class="badge badge-lang">Türkçe</span>
-              <span class="badge badge-duration">5 Yıl</span>
-            </div>
-            <h3>Eczacılık</h3>
-            <p class="program-faculty">Eczacılık Fakültesi</p>
-            <div class="program-info">
-              <span>2026 YKS Sıralama</span>
-              <strong>43.727</strong>
-            </div>
-          </article>
-          <article class="program-card" data-name="Hemşirelik" data-faculty="Sağlık Bilimleri Fakültesi" data-score="SAY">
-            <div class="program-badges">
-              <span class="badge badge-score">SAY</span>
-              <span class="badge badge-lang">Türkçe</span>
-              <span class="badge badge-duration">4 Yıl</span>
-            </div>
-            <h3>Hemşirelik</h3>
-            <p class="program-faculty">Sağlık Bilimleri Fakültesi</p>
-            <div class="program-info">
-              <span>2026 YKS Sıralama</span>
-              <strong>107.025</strong>
-            </div>
-          </article>
-          <article class="program-card" data-name="Gemi Makineleri İşletme Mühendisliği" data-faculty="Sürmene Deniz Bilimleri Fakültesi" data-score="SAY">
-            <div class="program-badges">
-              <span class="badge badge-score">SAY</span>
-              <span class="badge badge-lang">Türkçe</span>
-              <span class="badge badge-duration">4 Yıl</span>
-            </div>
-            <h3>Gemi Makineleri İşletme Mühendisliği</h3>
-            <p class="program-faculty">Sürmene Deniz Bilimleri Fakültesi</p>
-            <div class="program-info">
-              <span>2026 YKS Sıralama</span>
-              <strong>70.402</strong>
-            </div>
-          </article>
-          <article class="program-card" data-name="Deniz Ulaştırma İşletme Mühendisliği" data-faculty="Sürmene Deniz Bilimleri Fakültesi" data-score="SAY">
-            <div class="program-badges">
-              <span class="badge badge-score">SAY</span>
-              <span class="badge badge-lang">Türkçe</span>
-              <span class="badge badge-duration">4 Yıl</span>
-            </div>
-            <h3>Deniz Ulaştırma İşletme Mühendisliği</h3>
-            <p class="program-faculty">Sürmene Deniz Bilimleri Fakültesi</p>
-            <div class="program-info">
-              <span>2026 YKS Sıralama</span>
-              <strong>91.890</strong>
-            </div>
-          </article>
-          <article class="program-card" data-name="Mimarlık" data-faculty="Mimarlık Fakültesi" data-score="SAY">
-            <div class="program-badges">
-              <span class="badge badge-score">SAY</span>
-              <span class="badge badge-lang">Türkçe</span>
-              <span class="badge badge-duration">4 Yıl</span>
-            </div>
-            <h3>Mimarlık</h3>
-            <p class="program-faculty">Mimarlık Fakültesi</p>
-            <div class="program-info">
-              <span>2026 YKS Sıralama</span>
-              <strong>168.400</strong>
-            </div>
-          </article>
-          <article class="program-card" data-name="Yazılım Geliştirme" data-faculty="Fen Fakültesi" data-score="SAY">
-            <div class="program-badges">
-              <span class="badge badge-score">SAY</span>
-              <span class="badge badge-lang">Türkçe</span>
-              <span class="badge badge-duration">4 Yıl</span>
-            </div>
-            <h3>Yazılım Geliştirme</h3>
-            <p class="program-faculty">Fen Fakültesi</p>
-            <div class="program-info">
-              <span>2026 YKS Sıralama</span>
-              <strong>201.471</strong>
-            </div>
-          </article>
-          <article class="program-card" data-name="Moleküler Biyoloji ve Genetik" data-faculty="Fen Fakültesi" data-score="SAY">
-            <div class="program-badges">
-              <span class="badge badge-score">SAY</span>
-              <span class="badge badge-lang">Türkçe</span>
-              <span class="badge badge-duration">4 Yıl</span>
-            </div>
-            <h3>Moleküler Biyoloji ve Genetik</h3>
-            <p class="program-faculty">Fen Fakültesi</p>
-            <div class="program-info">
-              <span>2026 YKS Sıralama</span>
-              <strong>184.602</strong>
-            </div>
-          </article>
-          <article class="program-card" data-name="Psikoloji" data-faculty="Edebiyat Fakültesi" data-score="EA">
-            <div class="program-badges">
-              <span class="badge badge-score">EA</span>
-              <span class="badge badge-lang">Türkçe</span>
-              <span class="badge badge-duration">4 Yıl</span>
-            </div>
-            <h3>Psikoloji</h3>
-            <p class="program-faculty">Edebiyat Fakültesi</p>
-            <div class="program-info">
-              <span>2026 YKS Sıralama</span>
-              <strong>74.060</strong>
-            </div>
-          </article>
-          <article class="program-card" data-name="İngiliz Dili ve Edebiyatı" data-faculty="Edebiyat Fakültesi" data-score="DİL">
-            <div class="program-badges">
-              <span class="badge badge-score">DİL</span>
-              <span class="badge badge-lang">%100 İngilizce</span>
-              <span class="badge badge-duration">4 Yıl</span>
-            </div>
-            <h3>İngiliz Dili ve Edebiyatı</h3>
-            <p class="program-faculty">Edebiyat Fakültesi</p>
-            <div class="program-info">
-              <span>2026 YKS Sıralama</span>
-              <strong>23.396</strong>
-            </div>
-          </article>
-          <article class="program-card" data-name="Tarih" data-faculty="Edebiyat Fakültesi" data-score="SÖZ">
-            <div class="program-badges">
-              <span class="badge badge-score">SÖZ</span>
-              <span class="badge badge-lang">Türkçe</span>
-              <span class="badge badge-duration">4 Yıl</span>
-            </div>
-            <h3>Tarih</h3>
-            <p class="program-faculty">Edebiyat Fakültesi</p>
-            <div class="program-info">
-              <span>2026 YKS Sıralama</span>
-              <strong>130.178</strong>
-            </div>
-          </article>
-          <article class="program-card" data-name="Uluslararası İlişkiler" data-faculty="İktisadi ve İdari Bilimler Fakültesi" data-score="EA">
-            <div class="program-badges">
-              <span class="badge badge-score">EA</span>
-              <span class="badge badge-lang">%100 İngilizce</span>
-              <span class="badge badge-duration">4 Yıl</span>
-            </div>
-            <h3>Uluslararası İlişkiler</h3>
-            <p class="program-faculty">İktisadi ve İdari Bilimler Fakültesi</p>
-            <div class="program-info">
-              <span>2026 YKS Sıralama</span>
-              <strong>190.472</strong>
-            </div>
-          </article>
-          <article class="program-card" data-name="Orman Mühendisliği" data-faculty="Orman Fakültesi" data-score="SAY">
-            <div class="program-badges">
-              <span class="badge badge-score">SAY</span>
-              <span class="badge badge-lang">Türkçe</span>
-              <span class="badge badge-duration">4 Yıl</span>
-            </div>
-            <h3>Orman Mühendisliği</h3>
-            <p class="program-faculty">Orman Fakültesi</p>
-            <div class="program-info">
-              <span>2026 YKS Sıralama</span>
-              <strong>340.000</strong>
-            </div>
-          </article>
-        </div>
+            <div class="programs-grid">
+              <article class="program-card" data-name="Tıp" data-faculty="Tıp Fakültesi" data-score="SAY">
+                <div class="program-badges">
+                  <span class="badge badge-score">SAY</span>
+                  <span class="badge badge-lang">Türkçe</span>
+                  <span class="badge badge-duration">6 Yıl</span>
+                </div>
+                <h3>Tıp</h3>
+                <p class="program-faculty">Tıp Fakültesi</p>
+                <div class="program-info">
+                  <span>2026 YKS Sıralama</span>
+                  <strong>12.455</strong>
+                </div>
+              </article>
 
-        <div id="emptyState" class="empty-state hidden">
-          <i class="fa-solid fa-magnifying-glass"></i>
-          <h3>Aramanızla eşleşen program bulunamadı.</h3>
-          <p>Farklı bir anahtar kelime deneyebilir veya filtreleri sıfırlayabilirsiniz.</p>
+              <article class="program-card" data-name="Diş Hekimliği" data-faculty="Diş Hekimliği Fakültesi" data-score="SAY">
+                <div class="program-badges">
+                  <span class="badge badge-score">SAY</span>
+                  <span class="badge badge-lang">Türkçe</span>
+                  <span class="badge badge-duration">5 Yıl</span>
+                </div>
+                <h3>Diş Hekimliği</h3>
+                <p class="program-faculty">Diş Hekimliği Fakültesi</p>
+                <div class="program-info">
+                  <span>2026 YKS Sıralama</span>
+                  <strong>30.749</strong>
+                </div>
+              </article>
+
+              <article class="program-card" data-name="Eczacılık" data-faculty="Eczacılık Fakültesi" data-score="SAY">
+                <div class="program-badges">
+                  <span class="badge badge-score">SAY</span>
+                  <span class="badge badge-lang">Türkçe</span>
+                  <span class="badge badge-duration">5 Yıl</span>
+                </div>
+                <h3>Eczacılık</h3>
+                <p class="program-faculty">Eczacılık Fakültesi</p>
+                <div class="program-info">
+                  <span>2026 YKS Sıralama</span>
+                  <strong>43.727</strong>
+                </div>
+              </article>
+
+              <article class="program-card" data-name="Elektrik-Elektronik Mühendisliği (İngilizce)" data-faculty="Mühendislik Fakültesi" data-score="SAY">
+                <div class="program-badges">
+                  <span class="badge badge-score">SAY</span>
+                  <span class="badge badge-lang">%100 İngilizce</span>
+                  <span class="badge badge-duration">4 Yıl</span>
+                </div>
+                <h3>Elektrik-Elektronik Mühendisliği (İngilizce)</h3>
+                <p class="program-faculty">Mühendislik Fakültesi</p>
+                <div class="program-info">
+                  <span>2026 YKS Sıralama</span>
+                  <strong>58.415</strong>
+                </div>
+              </article>
+
+              <article class="program-card" data-name="Elektrik-Elektronik Mühendisliği" data-faculty="Mühendislik Fakültesi" data-score="SAY">
+                <div class="program-badges">
+                  <span class="badge badge-score">SAY</span>
+                  <span class="badge badge-lang">Türkçe</span>
+                  <span class="badge badge-duration">4 Yıl</span>
+                </div>
+                <h3>Elektrik-Elektronik Mühendisliği</h3>
+                <p class="program-faculty">Mühendislik Fakültesi</p>
+                <div class="program-info">
+                  <span>2026 YKS Sıralama</span>
+                  <strong>67.434</strong>
+                </div>
+              </article>
+
+              <article class="program-card" data-name="Yapay Zekâ ve Veri Mühendisliği (İngilizce)" data-faculty="Mühendislik Fakültesi" data-score="SAY">
+                <div class="program-badges">
+                  <span class="badge badge-score">SAY</span>
+                  <span class="badge badge-lang">%100 İngilizce</span>
+                  <span class="badge badge-duration">4 Yıl</span>
+                </div>
+                <h3>Yapay Zekâ ve Veri Mühendisliği (İngilizce)</h3>
+                <p class="program-faculty">Mühendislik Fakültesi</p>
+                <div class="program-info">
+                  <span>2026 YKS Sıralama</span>
+                  <strong>68.578</strong>
+                </div>
+              </article>
+
+              <article class="program-card" data-name="Gemi Makineleri İşletme Mühendisliği" data-faculty="Sürmene Deniz Bilimleri Fakültesi" data-score="SAY">
+                <div class="program-badges">
+                  <span class="badge badge-score">SAY</span>
+                  <span class="badge badge-lang">%30 İngilizce</span>
+                  <span class="badge badge-duration">4 Yıl</span>
+                </div>
+                <h3>Gemi Makineleri İşletme Mühendisliği</h3>
+                <p class="program-faculty">Sürmene Deniz Bilimleri Fakültesi</p>
+                <div class="program-info">
+                  <span>2026 YKS Sıralama</span>
+                  <strong>70.402</strong>
+                </div>
+              </article>
+
+              <article class="program-card" data-name="Bilgisayar Mühendisliği" data-faculty="Mühendislik Fakültesi" data-score="SAY">
+                <div class="program-badges">
+                  <span class="badge badge-score">SAY</span>
+                  <span class="badge badge-lang">%30 İngilizce</span>
+                  <span class="badge badge-duration">4 Yıl</span>
+                </div>
+                <h3>Bilgisayar Mühendisliği</h3>
+                <p class="program-faculty">Mühendislik Fakültesi</p>
+                <div class="program-info">
+                  <span>2026 YKS Sıralama</span>
+                  <strong>85.774</strong>
+                </div>
+              </article>
+
+              <article class="program-card" data-name="Gemi İnşaatı ve Gemi Makineleri Mühendisliği" data-faculty="Sürmene Deniz Bilimleri Fakültesi" data-score="SAY">
+                <div class="program-badges">
+                  <span class="badge badge-score">SAY</span>
+                  <span class="badge badge-lang">Türkçe</span>
+                  <span class="badge badge-duration">4 Yıl</span>
+                </div>
+                <h3>Gemi İnşaatı ve Gemi Makineleri Mühendisliği</h3>
+                <p class="program-faculty">Sürmene Deniz Bilimleri Fakültesi</p>
+                <div class="program-info">
+                  <span>2026 YKS Sıralama</span>
+                  <strong>86.257</strong>
+                </div>
+              </article>
+
+              <article class="program-card" data-name="Makine Mühendisliği" data-faculty="Mühendislik Fakültesi" data-score="SAY">
+                <div class="program-badges">
+                  <span class="badge badge-score">SAY</span>
+                  <span class="badge badge-lang">%30 İngilizce</span>
+                  <span class="badge badge-duration">4 Yıl</span>
+                </div>
+                <h3>Makine Mühendisliği</h3>
+                <p class="program-faculty">Mühendislik Fakültesi</p>
+                <div class="program-info">
+                  <span>2026 YKS Sıralama</span>
+                  <strong>89.745</strong>
+                </div>
+              </article>
+
+              <article class="program-card" data-name="Deniz Ulaştırma İşletme Mühendisliği" data-faculty="Sürmene Deniz Bilimleri Fakültesi" data-score="SAY">
+                <div class="program-badges">
+                  <span class="badge badge-score">SAY</span>
+                  <span class="badge badge-lang">%30 İngilizce</span>
+                  <span class="badge badge-duration">4 Yıl</span>
+                </div>
+                <h3>Deniz Ulaştırma İşletme Mühendisliği</h3>
+                <p class="program-faculty">Sürmene Deniz Bilimleri Fakültesi</p>
+                <div class="program-info">
+                  <span>2026 YKS Sıralama</span>
+                  <strong>91.890</strong>
+                </div>
+              </article>
+
+              <article class="program-card" data-name="Endüstri Mühendisliği" data-faculty="Mühendislik Fakültesi" data-score="SAY">
+                <div class="program-badges">
+                  <span class="badge badge-score">SAY</span>
+                  <span class="badge badge-lang">Türkçe</span>
+                  <span class="badge badge-duration">4 Yıl</span>
+                </div>
+                <h3>Endüstri Mühendisliği</h3>
+                <p class="program-faculty">Mühendislik Fakültesi</p>
+                <div class="program-info">
+                  <span>2026 YKS Sıralama</span>
+                  <strong>94.576</strong>
+                </div>
+              </article>
+
+              <article class="program-card" data-name="Yazılım Mühendisliği (İngilizce)" data-faculty="Mühendislik Fakültesi" data-score="SAY">
+                <div class="program-badges">
+                  <span class="badge badge-score">SAY</span>
+                  <span class="badge badge-lang">%100 İngilizce</span>
+                  <span class="badge badge-duration">4 Yıl</span>
+                </div>
+                <h3>Yazılım Mühendisliği (İngilizce)</h3>
+                <p class="program-faculty">Mühendislik Fakültesi</p>
+                <div class="program-info">
+                  <span>2026 YKS Sıralama</span>
+                  <strong>105.947</strong>
+                </div>
+              </article>
+
+              <article class="program-card" data-name="Hemşirelik" data-faculty="Sağlık Bilimleri Fakültesi" data-score="SAY">
+                <div class="program-badges">
+                  <span class="badge badge-score">SAY</span>
+                  <span class="badge badge-lang">Türkçe</span>
+                  <span class="badge badge-duration">4 Yıl</span>
+                </div>
+                <h3>Hemşirelik</h3>
+                <p class="program-faculty">Sağlık Bilimleri Fakültesi</p>
+                <div class="program-info">
+                  <span>2026 YKS Sıralama</span>
+                  <strong>107.025</strong>
+                </div>
+              </article>
+
+              <article class="program-card" data-name="Yazılım Mühendisliği (Of Teknoloji)" data-faculty="Of Teknoloji Fakültesi" data-score="SAY">
+                <div class="program-badges">
+                  <span class="badge badge-score">SAY</span>
+                  <span class="badge badge-lang">Türkçe</span>
+                  <span class="badge badge-duration">4 Yıl</span>
+                </div>
+                <h3>Yazılım Mühendisliği (Of Teknoloji)</h3>
+                <p class="program-faculty">Of Teknoloji Fakültesi</p>
+                <div class="program-info">
+                  <span>2026 YKS Sıralama</span>
+                  <strong>148.034</strong>
+                </div>
+              </article>
+
+              <article class="program-card" data-name="İnşaat Mühendisliği (İngilizce)" data-faculty="Mühendislik Fakültesi" data-score="SAY">
+                <div class="program-badges">
+                  <span class="badge badge-score">SAY</span>
+                  <span class="badge badge-lang">%100 İngilizce</span>
+                  <span class="badge badge-duration">4 Yıl</span>
+                </div>
+                <h3>İnşaat Mühendisliği (İngilizce)</h3>
+                <p class="program-faculty">Mühendislik Fakültesi</p>
+                <div class="program-info">
+                  <span>2026 YKS Sıralama</span>
+                  <strong>152.635</strong>
+                </div>
+              </article>
+
+              <article class="program-card" data-name="Ebelik" data-faculty="Sağlık Bilimleri Fakültesi" data-score="SAY">
+                <div class="program-badges">
+                  <span class="badge badge-score">SAY</span>
+                  <span class="badge badge-lang">Türkçe</span>
+                  <span class="badge badge-duration">4 Yıl</span>
+                </div>
+                <h3>Ebelik</h3>
+                <p class="program-faculty">Sağlık Bilimleri Fakültesi</p>
+                <div class="program-info">
+                  <span>2026 YKS Sıralama</span>
+                  <strong>161.043</strong>
+                </div>
+              </article>
+
+              <article class="program-card" data-name="Mimarlık" data-faculty="Mimarlık Fakültesi" data-score="SAY">
+                <div class="program-badges">
+                  <span class="badge badge-score">SAY</span>
+                  <span class="badge badge-lang">Türkçe</span>
+                  <span class="badge badge-duration">4 Yıl</span>
+                </div>
+                <h3>Mimarlık</h3>
+                <p class="program-faculty">Mimarlık Fakültesi</p>
+                <div class="program-info">
+                  <span>2026 YKS Sıralama</span>
+                  <strong>167.840</strong>
+                </div>
+              </article>
+
+              <article class="program-card" data-name="Metalurji ve Malzeme Mühendisliği" data-faculty="Mühendislik Fakültesi" data-score="SAY">
+                <div class="program-badges">
+                  <span class="badge badge-score">SAY</span>
+                  <span class="badge badge-lang">Türkçe</span>
+                  <span class="badge badge-duration">4 Yıl</span>
+                </div>
+                <h3>Metalurji ve Malzeme Mühendisliği</h3>
+                <p class="program-faculty">Mühendislik Fakültesi</p>
+                <div class="program-info">
+                  <span>2026 YKS Sıralama</span>
+                  <strong>173.084</strong>
+                </div>
+              </article>
+
+              <article class="program-card" data-name="İnşaat Mühendisliği" data-faculty="Mühendislik Fakültesi" data-score="SAY">
+                <div class="program-badges">
+                  <span class="badge badge-score">SAY</span>
+                  <span class="badge badge-lang">Türkçe</span>
+                  <span class="badge badge-duration">4 Yıl</span>
+                </div>
+                <h3>İnşaat Mühendisliği</h3>
+                <p class="program-faculty">Mühendislik Fakültesi</p>
+                <div class="program-info">
+                  <span>2026 YKS Sıralama</span>
+                  <strong>183.144</strong>
+                </div>
+              </article>
+
+              <article class="program-card" data-name="Moleküler Biyoloji ve Genetik" data-faculty="Fen Fakültesi" data-score="SAY">
+                <div class="program-badges">
+                  <span class="badge badge-score">SAY</span>
+                  <span class="badge badge-lang">Türkçe</span>
+                  <span class="badge badge-duration">4 Yıl</span>
+                </div>
+                <h3>Moleküler Biyoloji ve Genetik</h3>
+                <p class="program-faculty">Fen Fakültesi</p>
+                <div class="program-info">
+                  <span>2026 YKS Sıralama</span>
+                  <strong>184.602</strong>
+                </div>
+              </article>
+
+              <article class="program-card" data-name="Elektronik ve Haberleşme Mühendisliği" data-faculty="Of Teknoloji Fakültesi" data-score="SAY">
+                <div class="program-badges">
+                  <span class="badge badge-score">SAY</span>
+                  <span class="badge badge-lang">Türkçe</span>
+                  <span class="badge badge-duration">4 Yıl</span>
+                </div>
+                <h3>Elektronik ve Haberleşme Mühendisliği</h3>
+                <p class="program-faculty">Of Teknoloji Fakültesi</p>
+                <div class="program-info">
+                  <span>2026 YKS Sıralama</span>
+                  <strong>187.345</strong>
+                </div>
+              </article>
+
+              <article class="program-card" data-name="Fizyoterapi ve Rehabilitasyon" data-faculty="Sağlık Bilimleri Fakültesi" data-score="SAY">
+                <div class="program-badges">
+                  <span class="badge badge-score">SAY</span>
+                  <span class="badge badge-lang">Türkçe</span>
+                  <span class="badge badge-duration">4 Yıl</span>
+                </div>
+                <h3>Fizyoterapi ve Rehabilitasyon</h3>
+                <p class="program-faculty">Sağlık Bilimleri Fakültesi</p>
+                <div class="program-info">
+                  <span>2026 YKS Sıralama</span>
+                  <strong>188.208</strong>
+                </div>
+              </article>
+
+              <article class="program-card" data-name="Yazılım Geliştirme" data-faculty="Fen Fakültesi" data-score="SAY">
+                <div class="program-badges">
+                  <span class="badge badge-score">SAY</span>
+                  <span class="badge badge-lang">Türkçe</span>
+                  <span class="badge badge-duration">4 Yıl</span>
+                </div>
+                <h3>Yazılım Geliştirme</h3>
+                <p class="program-faculty">Fen Fakültesi</p>
+                <div class="program-info">
+                  <span>2026 YKS Sıralama</span>
+                  <strong>201.471</strong>
+                </div>
+              </article>
+
+              <article class="program-card" data-name="Beslenme ve Diyetetik" data-faculty="Sağlık Bilimleri Fakültesi" data-score="SAY">
+                <div class="program-badges">
+                  <span class="badge badge-score">SAY</span>
+                  <span class="badge badge-lang">Türkçe</span>
+                  <span class="badge badge-duration">4 Yıl</span>
+                </div>
+                <h3>Beslenme ve Diyetetik</h3>
+                <p class="program-faculty">Sağlık Bilimleri Fakültesi</p>
+                <div class="program-info">
+                  <span>2026 YKS Sıralama</span>
+                  <strong>212.012</strong>
+                </div>
+              </article>
+
+              <article class="program-card" data-name="Maden Mühendisliği" data-faculty="Mühendislik Fakültesi" data-score="SAY">
+                <div class="program-badges">
+                  <span class="badge badge-score">SAY</span>
+                  <span class="badge badge-lang">%30 İngilizce</span>
+                  <span class="badge badge-duration">4 Yıl</span>
+                </div>
+                <h3>Maden Mühendisliği</h3>
+                <p class="program-faculty">Mühendislik Fakültesi</p>
+                <div class="program-info">
+                  <span>2026 YKS Sıralama</span>
+                  <strong>225.842</strong>
+                </div>
+              </article>
+
+              <article class="program-card" data-name="İnşaat Mühendisliği (Of Teknoloji)" data-faculty="Of Teknoloji Fakültesi" data-score="SAY">
+                <div class="program-badges">
+                  <span class="badge badge-score">SAY</span>
+                  <span class="badge badge-lang">Türkçe</span>
+                  <span class="badge badge-duration">4 Yıl</span>
+                </div>
+                <h3>İnşaat Mühendisliği (Of Teknoloji)</h3>
+                <p class="program-faculty">Of Teknoloji Fakültesi</p>
+                <div class="program-info">
+                  <span>2026 YKS Sıralama</span>
+                  <strong>239.573</strong>
+                </div>
+              </article>
+
+              <article class="program-card" data-name="İç Mimarlık" data-faculty="Mimarlık Fakültesi" data-score="SAY">
+                <div class="program-badges">
+                  <span class="badge badge-score">SAY</span>
+                  <span class="badge badge-lang">Türkçe</span>
+                  <span class="badge badge-duration">4 Yıl</span>
+                </div>
+                <h3>İç Mimarlık</h3>
+                <p class="program-faculty">Mimarlık Fakültesi</p>
+                <div class="program-info">
+                  <span>2026 YKS Sıralama</span>
+                  <strong>242.870</strong>
+                </div>
+              </article>
+
+              <article class="program-card" data-name="Enerji Sistemleri Mühendisliği" data-faculty="Of Teknoloji Fakültesi" data-score="SAY">
+                <div class="program-badges">
+                  <span class="badge badge-score">SAY</span>
+                  <span class="badge badge-lang">Türkçe</span>
+                  <span class="badge badge-duration">4 Yıl</span>
+                </div>
+                <h3>Enerji Sistemleri Mühendisliği</h3>
+                <p class="program-faculty">Of Teknoloji Fakültesi</p>
+                <div class="program-info">
+                  <span>2026 YKS Sıralama</span>
+                  <strong>244.785</strong>
+                </div>
+              </article>
+
+              <article class="program-card" data-name="Şehir ve Bölge Planlama" data-faculty="Mimarlık Fakültesi" data-score="SAY">
+                <div class="program-badges">
+                  <span class="badge badge-score">SAY</span>
+                  <span class="badge badge-lang">Türkçe</span>
+                  <span class="badge badge-duration">4 Yıl</span>
+                </div>
+                <h3>Şehir ve Bölge Planlama</h3>
+                <p class="program-faculty">Mimarlık Fakültesi</p>
+                <div class="program-info">
+                  <span>2026 YKS Sıralama</span>
+                  <strong>246.910</strong>
+                </div>
+              </article>
+
+              <article class="program-card" data-name="Harita Mühendisliği" data-faculty="Mühendislik Fakültesi" data-score="SAY">
+                <div class="program-badges">
+                  <span class="badge badge-score">SAY</span>
+                  <span class="badge badge-lang">Türkçe</span>
+                  <span class="badge badge-duration">4 Yıl</span>
+                </div>
+                <h3>Harita Mühendisliği</h3>
+                <p class="program-faculty">Mühendislik Fakültesi</p>
+                <div class="program-info">
+                  <span>2026 YKS Sıralama</span>
+                  <strong>253.968</strong>
+                </div>
+              </article>
+
+              <article class="program-card" data-name="Bilgisayar Bilimleri" data-faculty="Fen Fakültesi" data-score="SAY">
+                <div class="program-badges">
+                  <span class="badge badge-score">SAY</span>
+                  <span class="badge badge-lang">Türkçe</span>
+                  <span class="badge badge-duration">4 Yıl</span>
+                </div>
+                <h3>Bilgisayar Bilimleri</h3>
+                <p class="program-faculty">Fen Fakültesi</p>
+                <div class="program-info">
+                  <span>2026 YKS Sıralama</span>
+                  <strong>256.474</strong>
+                </div>
+              </article>
+
+              <article class="program-card" data-name="Matematik" data-faculty="Fen Fakültesi" data-score="SAY">
+                <div class="program-badges">
+                  <span class="badge badge-score">SAY</span>
+                  <span class="badge badge-lang">Türkçe</span>
+                  <span class="badge badge-duration">4 Yıl</span>
+                </div>
+                <h3>Matematik</h3>
+                <p class="program-faculty">Fen Fakültesi</p>
+                <div class="program-info">
+                  <span>2026 YKS Sıralama</span>
+                  <strong>268.320</strong>
+                </div>
+              </article>
+
+              <article class="program-card" data-name="Orman Mühendisliği" data-faculty="Orman Fakültesi" data-score="SAY">
+                <div class="program-badges">
+                  <span class="badge badge-score">SAY</span>
+                  <span class="badge badge-lang">Türkçe</span>
+                  <span class="badge badge-duration">4 Yıl</span>
+                </div>
+                <h3>Orman Mühendisliği</h3>
+                <p class="program-faculty">Orman Fakültesi</p>
+                <div class="program-info">
+                  <span>2026 YKS Sıralama</span>
+                  <strong>286.940</strong>
+                </div>
+              </article>
+
+              <article class="program-card" data-name="Jeoloji Mühendisliği" data-faculty="Mühendislik Fakültesi" data-score="SAY">
+                <div class="program-badges">
+                  <span class="badge badge-score">SAY</span>
+                  <span class="badge badge-lang">Türkçe</span>
+                  <span class="badge badge-duration">4 Yıl</span>
+                </div>
+                <h3>Jeoloji Mühendisliği</h3>
+                <p class="program-faculty">Mühendislik Fakültesi</p>
+                <div class="program-info">
+                  <span>2026 YKS Sıralama</span>
+                  <strong>288.410</strong>
+                </div>
+              </article>
+
+              <article class="program-card" data-name="Orman Endüstrisi Mühendisliği" data-faculty="Orman Fakültesi" data-score="SAY">
+                <div class="program-badges">
+                  <span class="badge badge-score">SAY</span>
+                  <span class="badge badge-lang">Türkçe</span>
+                  <span class="badge badge-duration">4 Yıl</span>
+                </div>
+                <h3>Orman Endüstrisi Mühendisliği</h3>
+                <p class="program-faculty">Orman Fakültesi</p>
+                <div class="program-info">
+                  <span>2026 YKS Sıralama</span>
+                  <strong>291.360</strong>
+                </div>
+              </article>
+
+              <article class="program-card" data-name="Peyzaj Mimarlığı" data-faculty="Orman Fakültesi" data-score="SAY">
+                <div class="program-badges">
+                  <span class="badge badge-score">SAY</span>
+                  <span class="badge badge-lang">Türkçe</span>
+                  <span class="badge badge-duration">4 Yıl</span>
+                </div>
+                <h3>Peyzaj Mimarlığı</h3>
+                <p class="program-faculty">Orman Fakültesi</p>
+                <div class="program-info">
+                  <span>2026 YKS Sıralama</span>
+                  <strong>292.410</strong>
+                </div>
+              </article>
+
+              <article class="program-card" data-name="Jeofizik Mühendisliği" data-faculty="Mühendislik Fakültesi" data-score="SAY">
+                <div class="program-badges">
+                  <span class="badge badge-score">SAY</span>
+                  <span class="badge badge-lang">Türkçe</span>
+                  <span class="badge badge-duration">4 Yıl</span>
+                </div>
+                <h3>Jeofizik Mühendisliği</h3>
+                <p class="program-faculty">Mühendislik Fakültesi</p>
+                <div class="program-info">
+                  <span>2026 YKS Sıralama</span>
+                  <strong>294.780</strong>
+                </div>
+              </article>
+
+              <article class="program-card" data-name="Balıkçılık Teknolojisi Mühendisliği" data-faculty="Sürmene Deniz Bilimleri Fakültesi" data-score="SAY">
+                <div class="program-badges">
+                  <span class="badge badge-score">SAY</span>
+                  <span class="badge badge-lang">Türkçe</span>
+                  <span class="badge badge-duration">4 Yıl</span>
+                </div>
+                <h3>Balıkçılık Teknolojisi Mühendisliği</h3>
+                <p class="program-faculty">Sürmene Deniz Bilimleri Fakültesi</p>
+                <div class="program-info">
+                  <span>2026 YKS Sıralama</span>
+                  <strong>296.850</strong>
+                </div>
+              </article>
+
+              <article class="program-card" data-name="Kimya" data-faculty="Fen Fakültesi" data-score="SAY">
+                <div class="program-badges">
+                  <span class="badge badge-score">SAY</span>
+                  <span class="badge badge-lang">Türkçe</span>
+                  <span class="badge badge-duration">4 Yıl</span>
+                </div>
+                <h3>Kimya</h3>
+                <p class="program-faculty">Fen Fakültesi</p>
+                <div class="program-info">
+                  <span>2026 YKS Sıralama</span>
+                  <strong>312.640</strong>
+                </div>
+              </article>
+
+              <article class="program-card" data-name="Fizik" data-faculty="Fen Fakültesi" data-score="SAY">
+                <div class="program-badges">
+                  <span class="badge badge-score">SAY</span>
+                  <span class="badge badge-lang">Türkçe</span>
+                  <span class="badge badge-duration">4 Yıl</span>
+                </div>
+                <h3>Fizik</h3>
+                <p class="program-faculty">Fen Fakültesi</p>
+                <div class="program-info">
+                  <span>2026 YKS Sıralama</span>
+                  <strong>348.190</strong>
+                </div>
+              </article>
+
+              <article class="program-card" data-name="Biyoloji" data-faculty="Fen Fakültesi" data-score="SAY">
+                <div class="program-badges">
+                  <span class="badge badge-score">SAY</span>
+                  <span class="badge badge-lang">Türkçe</span>
+                  <span class="badge badge-duration">4 Yıl</span>
+                </div>
+                <h3>Biyoloji</h3>
+                <p class="program-faculty">Fen Fakültesi</p>
+                <div class="program-info">
+                  <span>2026 YKS Sıralama</span>
+                  <strong>376.540</strong>
+                </div>
+              </article>
+
+              <article class="program-card" data-name="Yaban Hayatı Ekolojisi ve Yönetimi" data-faculty="Orman Fakültesi" data-score="SAY">
+                <div class="program-badges">
+                  <span class="badge badge-score">SAY</span>
+                  <span class="badge badge-lang">Türkçe</span>
+                  <span class="badge badge-duration">4 Yıl</span>
+                </div>
+                <h3>Yaban Hayatı Ekolojisi ve Yönetimi</h3>
+                <p class="program-faculty">Orman Fakültesi</p>
+                <div class="program-info">
+                  <span>2026 YKS Sıralama</span>
+                  <strong>495.820</strong>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="score-group" data-score-group="EA">
+            <div class="score-group-header">
+              <div class="score-group-title">
+                <span class="score-group-icon"><i class="fa-solid fa-scale-balanced" aria-hidden="true"></i></span>
+                <h2>Eşit Ağırlık (EA) Bölümleri</h2>
+              </div>
+              <span class="score-group-count" data-group-count="EA">14 Program</span>
+            </div>
+            <div class="programs-grid">
+              <article class="program-card" data-name="Psikoloji" data-faculty="Edebiyat Fakültesi" data-score="EA">
+                <div class="program-badges">
+                  <span class="badge badge-score">EA</span>
+                  <span class="badge badge-lang">Türkçe</span>
+                  <span class="badge badge-duration">4 Yıl</span>
+                </div>
+                <h3>Psikoloji</h3>
+                <p class="program-faculty">Edebiyat Fakültesi</p>
+                <div class="program-info">
+                  <span>2026 YKS Sıralama</span>
+                  <strong>74.060</strong>
+                </div>
+              </article>
+
+              <article class="program-card" data-name="Yönetim Bilişim Sistemleri" data-faculty="İktisadi ve İdari Bilimler Fakültesi" data-score="EA">
+                <div class="program-badges">
+                  <span class="badge badge-score">EA</span>
+                  <span class="badge badge-lang">Türkçe</span>
+                  <span class="badge badge-duration">4 Yıl</span>
+                </div>
+                <h3>Yönetim Bilişim Sistemleri</h3>
+                <p class="program-faculty">İktisadi ve İdari Bilimler Fakültesi</p>
+                <div class="program-info">
+                  <span>2026 YKS Sıralama</span>
+                  <strong>74.214</strong>
+                </div>
+              </article>
+
+              <article class="program-card" data-name="Uluslararası İlişkiler (İngilizce)" data-faculty="İktisadi ve İdari Bilimler Fakültesi" data-score="EA">
+                <div class="program-badges">
+                  <span class="badge badge-score">EA</span>
+                  <span class="badge badge-lang">%100 İngilizce</span>
+                  <span class="badge badge-duration">4 Yıl</span>
+                </div>
+                <h3>Uluslararası İlişkiler (İngilizce)</h3>
+                <p class="program-faculty">İktisadi ve İdari Bilimler Fakültesi</p>
+                <div class="program-info">
+                  <span>2026 YKS Sıralama</span>
+                  <strong>248.620</strong>
+                </div>
+              </article>
+
+              <article class="program-card" data-name="Denizcilik İşletmeleri Yönetimi" data-faculty="Sürmene Deniz Bilimleri Fakültesi" data-score="EA">
+                <div class="program-badges">
+                  <span class="badge badge-score">EA</span>
+                  <span class="badge badge-lang">%30 İngilizce</span>
+                  <span class="badge badge-duration">4 Yıl</span>
+                </div>
+                <h3>Denizcilik İşletmeleri Yönetimi</h3>
+                <p class="program-faculty">Sürmene Deniz Bilimleri Fakültesi</p>
+                <div class="program-info">
+                  <span>2026 YKS Sıralama</span>
+                  <strong>295.480</strong>
+                </div>
+              </article>
+
+              <article class="program-card" data-name="Uluslararası İlişkiler" data-faculty="İktisadi ve İdari Bilimler Fakültesi" data-score="EA">
+                <div class="program-badges">
+                  <span class="badge badge-score">EA</span>
+                  <span class="badge badge-lang">%30 İngilizce</span>
+                  <span class="badge badge-duration">4 Yıl</span>
+                </div>
+                <h3>Uluslararası İlişkiler</h3>
+                <p class="program-faculty">İktisadi ve İdari Bilimler Fakültesi</p>
+                <div class="program-info">
+                  <span>2026 YKS Sıralama</span>
+                  <strong>365.840</strong>
+                </div>
+              </article>
+
+              <article class="program-card" data-name="İşletme" data-faculty="İktisadi ve İdari Bilimler Fakültesi" data-score="EA">
+                <div class="program-badges">
+                  <span class="badge badge-score">EA</span>
+                  <span class="badge badge-lang">Türkçe</span>
+                  <span class="badge badge-duration">4 Yıl</span>
+                </div>
+                <h3>İşletme</h3>
+                <p class="program-faculty">İktisadi ve İdari Bilimler Fakültesi</p>
+                <div class="program-info">
+                  <span>2026 YKS Sıralama</span>
+                  <strong>445.210</strong>
+                </div>
+              </article>
+
+              <article class="program-card" data-name="Sosyoloji" data-faculty="Edebiyat Fakültesi" data-score="EA">
+                <div class="program-badges">
+                  <span class="badge badge-score">EA</span>
+                  <span class="badge badge-lang">Türkçe</span>
+                  <span class="badge badge-duration">4 Yıl</span>
+                </div>
+                <h3>Sosyoloji</h3>
+                <p class="program-faculty">Edebiyat Fakültesi</p>
+                <div class="program-info">
+                  <span>2026 YKS Sıralama</span>
+                  <strong>478.650</strong>
+                </div>
+              </article>
+
+              <article class="program-card" data-name="Kamu Yönetimi" data-faculty="İktisadi ve İdari Bilimler Fakültesi" data-score="EA">
+                <div class="program-badges">
+                  <span class="badge badge-score">EA</span>
+                  <span class="badge badge-lang">Türkçe</span>
+                  <span class="badge badge-duration">4 Yıl</span>
+                </div>
+                <h3>Kamu Yönetimi</h3>
+                <p class="program-faculty">İktisadi ve İdari Bilimler Fakültesi</p>
+                <div class="program-info">
+                  <span>2026 YKS Sıralama</span>
+                  <strong>482.190</strong>
+                </div>
+              </article>
+
+              <article class="program-card" data-name="İktisat" data-faculty="İktisadi ve İdari Bilimler Fakültesi" data-score="EA">
+                <div class="program-badges">
+                  <span class="badge badge-score">EA</span>
+                  <span class="badge badge-lang">Türkçe</span>
+                  <span class="badge badge-duration">4 Yıl</span>
+                </div>
+                <h3>İktisat</h3>
+                <p class="program-faculty">İktisadi ve İdari Bilimler Fakültesi</p>
+                <div class="program-info">
+                  <span>2026 YKS Sıralama</span>
+                  <strong>518.430</strong>
+                </div>
+              </article>
+
+              <article class="program-card" data-name="Maliye" data-faculty="İktisadi ve İdari Bilimler Fakültesi" data-score="EA">
+                <div class="program-badges">
+                  <span class="badge badge-score">EA</span>
+                  <span class="badge badge-lang">Türkçe</span>
+                  <span class="badge badge-duration">4 Yıl</span>
+                </div>
+                <h3>Maliye</h3>
+                <p class="program-faculty">İktisadi ve İdari Bilimler Fakültesi</p>
+                <div class="program-info">
+                  <span>2026 YKS Sıralama</span>
+                  <strong>534.760</strong>
+                </div>
+              </article>
+
+              <article class="program-card" data-name="Sağlık Yönetimi" data-faculty="Sağlık Bilimleri Fakültesi" data-score="EA">
+                <div class="program-badges">
+                  <span class="badge badge-score">EA</span>
+                  <span class="badge badge-lang">Türkçe</span>
+                  <span class="badge badge-duration">4 Yıl</span>
+                </div>
+                <h3>Sağlık Yönetimi</h3>
+                <p class="program-faculty">Sağlık Bilimleri Fakültesi</p>
+                <div class="program-info">
+                  <span>2026 YKS Sıralama</span>
+                  <strong>565.340</strong>
+                </div>
+              </article>
+
+              <article class="program-card" data-name="Ekonometri" data-faculty="İktisadi ve İdari Bilimler Fakültesi" data-score="EA">
+                <div class="program-badges">
+                  <span class="badge badge-score">EA</span>
+                  <span class="badge badge-lang">Türkçe</span>
+                  <span class="badge badge-duration">4 Yıl</span>
+                </div>
+                <h3>Ekonometri</h3>
+                <p class="program-faculty">İktisadi ve İdari Bilimler Fakültesi</p>
+                <div class="program-info">
+                  <span>2026 YKS Sıralama</span>
+                  <strong>612.450</strong>
+                </div>
+              </article>
+
+              <article class="program-card" data-name="Çalışma Ekonomisi ve Endüstri İlişkileri" data-faculty="İktisadi ve İdari Bilimler Fakültesi" data-score="EA">
+                <div class="program-badges">
+                  <span class="badge badge-score">EA</span>
+                  <span class="badge badge-lang">Türkçe</span>
+                  <span class="badge badge-duration">4 Yıl</span>
+                </div>
+                <h3>Çalışma Ekonomisi ve Endüstri İlişkileri</h3>
+                <p class="program-faculty">İktisadi ve İdari Bilimler Fakültesi</p>
+                <div class="program-info">
+                  <span>2026 YKS Sıralama</span>
+                  <strong>648.920</strong>
+                </div>
+              </article>
+
+              <article class="program-card" data-name="Arkeoloji" data-faculty="Edebiyat Fakültesi" data-score="EA">
+                <div class="program-badges">
+                  <span class="badge badge-score">EA</span>
+                  <span class="badge badge-lang">Türkçe</span>
+                  <span class="badge badge-duration">4 Yıl</span>
+                </div>
+                <h3>Arkeoloji</h3>
+                <p class="program-faculty">Edebiyat Fakültesi</p>
+                <div class="program-info">
+                  <span>2026 YKS Sıralama</span>
+                  <strong>685.420</strong>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="score-group" data-score-group="SÖZ">
+            <div class="score-group-header">
+              <div class="score-group-title">
+                <span class="score-group-icon"><i class="fa-solid fa-book-open" aria-hidden="true"></i></span>
+                <h2>Sözel (SÖZ) Bölümleri</h2>
+              </div>
+              <span class="score-group-count" data-group-count="SÖZ">2 Program</span>
+            </div>
+            <div class="programs-grid">
+              <article class="program-card" data-name="Türk Dili ve Edebiyatı" data-faculty="Edebiyat Fakültesi" data-score="SÖZ">
+                <div class="program-badges">
+                  <span class="badge badge-score">SÖZ</span>
+                  <span class="badge badge-lang">Türkçe</span>
+                  <span class="badge badge-duration">4 Yıl</span>
+                </div>
+                <h3>Türk Dili ve Edebiyatı</h3>
+                <p class="program-faculty">Edebiyat Fakültesi</p>
+                <div class="program-info">
+                  <span>2026 YKS Sıralama</span>
+                  <strong>238.560</strong>
+                </div>
+              </article>
+
+              <article class="program-card" data-name="Tarih" data-faculty="Edebiyat Fakültesi" data-score="SÖZ">
+                <div class="program-badges">
+                  <span class="badge badge-score">SÖZ</span>
+                  <span class="badge badge-lang">Türkçe</span>
+                  <span class="badge badge-duration">4 Yıl</span>
+                </div>
+                <h3>Tarih</h3>
+                <p class="program-faculty">Edebiyat Fakültesi</p>
+                <div class="program-info">
+                  <span>2026 YKS Sıralama</span>
+                  <strong>284.730</strong>
+                </div>
+              </article>
+            </div>
+          </div>
+
+          <div class="score-group" data-score-group="DİL">
+            <div class="score-group-header">
+              <div class="score-group-title">
+                <span class="score-group-icon"><i class="fa-solid fa-language" aria-hidden="true"></i></span>
+                <h2>Yabancı Dil (DİL) Bölümleri</h2>
+              </div>
+              <span class="score-group-count" data-group-count="DİL">2 Program</span>
+            </div>
+            <div class="programs-grid">
+              <article class="program-card" data-name="İngiliz Dili ve Edebiyatı (İngilizce)" data-faculty="Edebiyat Fakültesi" data-score="DİL">
+                <div class="program-badges">
+                  <span class="badge badge-score">DİL</span>
+                  <span class="badge badge-lang">%100 İngilizce</span>
+                  <span class="badge badge-duration">4 Yıl</span>
+                </div>
+                <h3>İngiliz Dili ve Edebiyatı (İngilizce)</h3>
+                <p class="program-faculty">Edebiyat Fakültesi</p>
+                <div class="program-info">
+                  <span>2026 YKS Sıralama</span>
+                  <strong>23.396</strong>
+                </div>
+              </article>
+
+              <article class="program-card" data-name="Rus Dili ve Edebiyatı (Rusça)" data-faculty="Edebiyat Fakültesi" data-score="DİL">
+                <div class="program-badges">
+                  <span class="badge badge-score">DİL</span>
+                  <span class="badge badge-lang">%100 Rusça</span>
+                  <span class="badge badge-duration">4 Yıl</span>
+                </div>
+                <h3>Rus Dili ve Edebiyatı (Rusça)</h3>
+                <p class="program-faculty">Edebiyat Fakültesi</p>
+                <div class="program-info">
+                  <span>2026 YKS Sıralama</span>
+                  <strong>29.860</strong>
+                </div>
+              </article>
+            </div>
+          </div>
+
+            <div id="emptyState" class="empty-state hidden">
+              <i class="fa-solid fa-magnifying-glass"></i>
+              <h3>Aramanızla eşleşen program bulunamadı</h3>
+              <p>Farklı bir anahtar kelime deneyebilir veya filtreleri sıfırlayarak tüm KTÜ bölümlerini görüntüleyebilirsiniz.</p>
+            </div>
+          </div>
+
+          <div class="programs-scroll-hint">
+            <i class="fa-solid fa-arrows-up-down" aria-hidden="true"></i>
+            <span>Liste içinde kaydırarak tüm bölümleri inceleyebilir veya üstteki puan türü sekmeleriyle hızlı geçiş yapabilirsiniz.</span>
+          </div>
         </div>
       </div>
     </section>

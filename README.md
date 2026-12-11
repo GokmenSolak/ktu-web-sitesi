@@ -24,7 +24,7 @@ Bu proje, **Web Tasarımı** dersi kapsamında Karadeniz Teknik Üniversitesi (K
 ├── css/
 │   └── style.css            # Harici stil dosyası (Flexbox, Grid, Responsive)
 ├── js/
-│   └── main.js              # Etkileşim modülleri (Menü, Sayaç, Filtre, Form, Canvas)
+│   └── main.js              # Etkileşim modülleri (Menü, Sayaç, Filtre, Form, Canvas, Erişilebilirlik)
 ├── img/
 │   ├── ktu-amblem.png       # Resmi KTÜ amblemi (Header & Favicon)
 │   ├── ktu-logo-yatay.png   # Resmi KTÜ 1955 yatay logosu (Footer & Kurumsal)
@@ -43,6 +43,8 @@ Bu proje, **Web Tasarımı** dersi kapsamında Karadeniz Teknik Üniversitesi (K
 - **Kurumsal Navigasyon (Tüm Sayfalarda Ortak):**
   - Üst yardımcı şerit (*Araştırma Üniversitesi, Sayılarla KTÜ, Aday Öğrenci, Mezun, Kütüphane, Farabi Hastanesi, UBYS*).
   - KTÜ resmi menü başlıklarını içeren açılır (dropdown) ana menü (*Üniversitemiz, Akademik, Araştırma, Öğrenci, Uluslararası, İletişim, BYS Giriş*). Tüm alt menüler, yönergedeki 1 ana sayfa + 3 alt sayfa kapsamını koruyarak site içi hedef bölümlere (`#id` ve `scroll-margin-top`) yönlendirilmiştir.
+- **Erişilebilirlik Paneli (Tüm Sayfalarda Ortak):**
+  - Sağ kenardaki sabit düğme üzerinden açılan çekmece panelde **8 Hızlı Profil** (*Az Gören, Disleksi, DEHB, Epilepsi, Renk Körlüğü, Katarakt, Yaşlı Dostu, Motor Bozukluk*) ve **Özel Ayarlar** (*Renk Körlüğü/Yüksek Kontrast/Gri Tonlama filtreleri, Koyu Mod, Mavi Işık, Resim Gizle, Yazı Boyutu, Disleksi Fontu, Metin/Satır Boşluğu, Sola Yasla, Türkçe Sesli Oku, Okuma Şeridi, Başlık/Bağlantı Vurgusu, Büyük İmleç, Animasyon Durdur*) yer alır. Tercihler `localStorage` ile sayfalar arasında korunur; harici kütüphane veya kopya kod kullanılmadan sıfırdan geliştirilmiştir.
 - **Etkileşimli Alt Sayfa Bannerları & Görsel Ritim:**
   - `kurumsal.html`, `programlar.html` ve `iletisim.html` üst bannerlarında harici kütüphane kullanılmadan geliştirilen **HTML5 Canvas** animasyonu yer alır; fare imleci banner üzerinde gezindikçe 3 katmanlı geometrik sembol halkası imleci takip eder, yakındaki şekiller manyetik çekimle altın bağlantı çizgileri oluşturur ve tıklamalarda altıgen dalga efekti yayılır.
   - Açık bölümlerde silik altıgen arı peteği dokusu (`img/hex-pattern.svg`), alternatif bölümlerde yumuşak buz mavisi/gri (`#EAF0F7`) zemin ve her alt sayfada bir **koyu lacivert kurumsal vurgu şeridi** (*Kalite Komisyonu, Kütüphane, Haftalık Yemek Listesi*) kullanılarak okunabilirlik ve görsel kontrast güçlendirilmiştir.
@@ -52,7 +54,7 @@ Bu proje, **Web Tasarımı** dersi kapsamında Karadeniz Teknik Üniversitesi (K
 - **`kurumsal.html` (Alt Sayfa 1 – Kurumsal Tanıtım):**
   - 1955 kuruluş tarihçesi, Misyon & Vizyon, kronolojik zaman çizelgesi, **Kalite Komisyonu ve Akreditasyon** (koyu vurgu şeridi; YÖKAK, MÜDEK, FEDEK, TEPDAD), **Mezunlarla İlişkiler** ve **KTÜ Farabi Hastanesi** tanıtım bölümleri.
 - **`programlar.html` (Alt Sayfa 2 – Arama & Filtreleme):**
-  - KTÜ fakülte ve lisans bölümlerinde anahtar kelime, fakülte ve YKS puan türüne göre canlı arama/filtreleme; **2026–2027 Akademik Takvim Özeti**, **Faik Ahmet Barutçu Kütüphanesi** (koyu vurgu şeridi) ve **Uluslararası İlişkiler & Erasmus+** bölümleri.
+  - KTÜ'nün 12 fakültesindeki **61 güncel lisans programında** (KTÜ ÖİDB & 2026 YÖK Atlas verileriyle) puan türü sekmeleri (*Tümü, SAY, EA, SÖZ, DİL*), kendi içinde kaydırılabilir (scrollable) kompakt vitrin, anahtar kelime ve fakülte bazlı canlı arama/filtreleme (tüm bölümler için 2026 YKS sıralama bilgileriyle); **2026–2027 Akademik Takvim Özeti**, **Faik Ahmet Barutçu Kütüphanesi** (koyu vurgu şeridi) ve **Uluslararası İlişkiler & Erasmus+** bölümleri.
 - **`iletisim.html` (Alt Sayfa 3 – Form & Soru-Cevap):**
   - KTÜ resmi iletişim kartları, JavaScript doğrulamalı iletişim formu, **Öğrenci İşleri Daire Başkanlığı (ÖİDB)**, **Haftalık Öğrenci Yemek Listesi (SKS)** (koyu vurgu şeridi), **KTÜ Öğrenci Kulüpleri** ve **Sıkça Sorulan Sorular (SSS)** akordeonu.
 
@@ -65,8 +67,8 @@ Bu proje, **Web Tasarımı** dersi kapsamında Karadeniz Teknik Üniversitesi (K
 - Hazır bir HTML şablonu indirilmemiş, proje sıfırdan yazılmıştır.
 - İki kademeli üst menü (utility bar + dropdown menü) ve tam ekran hero video açılışında yönergede örnek gösterilen [Hacettepe Üniversitesi](https://www.hacettepe.edu.tr) ve [Johns Hopkins University](https://www.jhu.edu) ana sayfalarından tasarım ilhamı alınmıştır.
 
-## Kullanılan Yapay Zekâ Araçları
-- **Google Gemini:** Proje klasör mimarisinin planlanması, semantik HTML5 iskeletinin, harici CSS (Flexbox/Grid, responsive kırılım noktaları, görsel kontrast/doku ve açılır menü) tasarım sisteminin, Vanilla JavaScript etkileşimlerinin (mobil menü, kaydırmalı video geçişi, sayaç animasyonu, canlı program filtreleme, form doğrulama, SSS akordeonu ve alt sayfa bannerlarında imleci takip eden HTML5 Canvas geometrik ağ + tıklama dalgası efekti) ve yardımcı vektörel SVG görsellerinin oluşturulmasında destek aracı olarak kullanılmıştır. Üretilen tüm kodlar grup üyeleri tarafından incelenmiş, KTÜ resmi verilerine göre doğrulanmış ve sunumda açıklanabilecek şekilde özümsenmiştir.
+## Kullanılan Yapay Zekâ Araçları (Etik Beyan)
+- **Google Gemini:** Proje klasör mimarisinin planlanması, semantik HTML5 iskeletinin, harici CSS (Flexbox/Grid, responsive kırılım noktaları, görsel kontrast/doku ve açılır menü) tasarım sisteminin, Vanilla JavaScript etkileşimlerinin (mobil menü, kaydırmalı video geçişi, sayaç animasyonu, canlı program filtreleme, form doğrulama, SSS akordeonu, alt sayfa bannerlarında imleci takip eden HTML5 Canvas geometrik ağ + tıklama dalgası efekti ve sıfırdan yazılan Erişilebilirlik Paneli) ve yardımcı vektörel SVG görsellerinin oluşturulmasında destek aracı olarak kullanılmıştır. Üretilen tüm kodlar grup üyeleri tarafından incelenmiş, KTÜ resmi verilerine göre doğrulanmış ve sunumda açıklanabilecek şekilde özümsenmiştir.
 
 ## Kullanılan Kütüphaneler
 - **Google Fonts:** `Plus Jakarta Sans` ve `Playfair Display` yazı tipleri.
