@@ -5,16 +5,29 @@
  */
 
 document.addEventListener('DOMContentLoaded', () => {
-  initMobileMenu();
-  initDropdownMenus();
-  initStickyHeader();
-  initHeroVideoToggle();
-  initVideoScrollTransition();
-  initCounters();
-  initProgramFilter();
-  initContactForm();
-  initFaqAccordion();
-  initBannerInteractiveCanvas();
+  const initializers = [
+    initMobileMenu,
+    initDropdownMenus,
+    initStickyHeader,
+    initHeroVideoToggle,
+    initVideoScrollTransition,
+    initCounters,
+    initProgramFilter,
+    initContactForm,
+    initFaqAccordion,
+    initBannerInteractiveCanvas,
+    initAccessibilityPanel
+  ];
+
+  initializers.forEach((fn) => {
+    try {
+      fn();
+    } catch (err) {
+      if (window.console && typeof console.error === 'function') {
+        console.error('KTU UI init error:', fn.name, err);
+      }
+    }
+  });
 });
 
 /* Yardımcı: Açık tüm alt menüleri kapat */
@@ -180,12 +193,15 @@ function initCounters() {
   counters.forEach((el) => observer.observe(el));
 }
 
-/* 6. Programını Bul - Canlı Arama ve Filtreleme (programlar.html) */
+/* 6. Programını Bul - Puan Türü Sekmeli & İç Kaydırmalı Canlı Filtreleme (programlar.html) */
 function initProgramFilter() {
   const searchInput = document.getElementById('programSearch');
   const facultySelect = document.getElementById('facultyFilter');
   const scoreSelect = document.getElementById('scoreFilter');
   const resetBtn = document.getElementById('resetFilters');
+  const scoreTabs = document.querySelectorAll('.score-tab');
+  const scoreGroups = document.querySelectorAll('.score-group');
+  const viewport = document.getElementById('programsGrid');
   const cards = document.querySelectorAll('.program-card');
   const countEl = document.getElementById('resultsCount');
   const emptyEl = document.getElementById('emptyState');
@@ -194,11 +210,22 @@ function initProgramFilter() {
 
   const normalizeTr = (str) => str.toLocaleLowerCase('tr-TR').trim();
 
+  const syncTabUI = (activeScore) => {
+    scoreTabs.forEach((tab) => {
+      const isCurrent = tab.getAttribute('data-score-tab') === activeScore;
+      tab.classList.toggle('active', isCurrent);
+      tab.setAttribute('aria-selected', String(isCurrent));
+    });
+  };
+
   const applyFilters = () => {
     const query = normalizeTr(searchInput.value);
     const faculty = facultySelect.value;
     const score = scoreSelect.value;
     let visibleCount = 0;
+
+    const tabTotals = { all: 0, SAY: 0, EA: 0, SÖZ: 0, DİL: 0 };
+    const groupVisible = { SAY: 0, EA: 0, SÖZ: 0, DİL: 0 };
 
     cards.forEach((card) => {
       const name = normalizeTr(card.getAttribute('data-name') || '');
@@ -207,15 +234,42 @@ function initProgramFilter() {
 
       const matchesQuery = !query || name.includes(query) || normalizeTr(cardFaculty).includes(query);
       const matchesFaculty = faculty === 'all' || cardFaculty === faculty;
-      const matchesScore = score === 'all' || cardScore === score;
 
+      if (matchesQuery && matchesFaculty) {
+        tabTotals.all++;
+        if (Object.prototype.hasOwnProperty.call(tabTotals, cardScore)) {
+          tabTotals[cardScore]++;
+        }
+      }
+
+      const matchesScore = score === 'all' || cardScore === score;
       if (matchesQuery && matchesFaculty && matchesScore) {
         card.classList.remove('hidden');
         visibleCount++;
+        if (Object.prototype.hasOwnProperty.call(groupVisible, cardScore)) {
+          groupVisible[cardScore]++;
+        }
       } else {
         card.classList.add('hidden');
       }
     });
+
+    // Puan türü sekme rozetlerini güncelle
+    Object.keys(tabTotals).forEach((key) => {
+      const badge = document.querySelector(`[data-tab-count="${key}"]`);
+      if (badge) badge.textContent = String(tabTotals[key]);
+    });
+
+    // Grupları ve grup sayaçlarını güncelle
+    scoreGroups.forEach((group) => {
+      const code = group.getAttribute('data-score-group');
+      const gCount = groupVisible[code] || 0;
+      group.classList.toggle('hidden', gCount === 0);
+      const gLabel = group.querySelector(`[data-group-count="${code}"]`);
+      if (gLabel) gLabel.textContent = `${gCount} Program`;
+    });
+
+    syncTabUI(score);
 
     if (countEl) {
       countEl.textContent = `${visibleCount} program listeleniyor`;
@@ -225,16 +279,38 @@ function initProgramFilter() {
     }
   };
 
+  const resetViewportScroll = () => {
+    if (!viewport) return;
+    viewport.scrollTop = 0;
+  };
+
+  scoreTabs.forEach((tab) => {
+    tab.addEventListener('click', (e) => {
+      e.preventDefault();
+      const targetScore = tab.getAttribute('data-score-tab') || 'all';
+      if (scoreSelect) scoreSelect.value = targetScore;
+      applyFilters();
+      resetViewportScroll();
+    });
+  });
+
   searchInput.addEventListener('input', applyFilters);
-  facultySelect.addEventListener('change', applyFilters);
-  scoreSelect.addEventListener('change', applyFilters);
+  if (facultySelect) facultySelect.addEventListener('change', applyFilters);
+  if (scoreSelect) {
+    scoreSelect.addEventListener('change', () => {
+      applyFilters();
+      resetViewportScroll();
+    });
+  }
 
   if (resetBtn) {
-    resetBtn.addEventListener('click', () => {
+    resetBtn.addEventListener('click', (e) => {
+      e.preventDefault();
       searchInput.value = '';
-      facultySelect.value = 'all';
-      scoreSelect.value = 'all';
+      if (facultySelect) facultySelect.value = 'all';
+      if (scoreSelect) scoreSelect.value = 'all';
       applyFilters();
+      resetViewportScroll();
     });
   }
 
@@ -663,4 +739,462 @@ function initBannerInteractiveCanvas() {
   window.addEventListener('resize', resize, { passive: true });
   resize();
   render();
+}
+
+
+/* 10. Erişilebilirlik Paneli (Hızlı Profiller, Özel Ayarlar & localStorage) */
+function initAccessibilityPanel() {
+  const STORAGE_KEY = 'ktu_a11y_prefs_v1';
+
+  const defaultState = {
+    profile: null,
+    fontScale: 'normal', // sm | normal | lg | xl
+    colorFilter: 'none', // none | protanopia | deuteranopia | tritanopia | high-contrast | grayscale
+    darkMode: false,
+    blueLight: false,
+    hideImages: false,
+    dyslexia: false,
+    letterSpacing: false,
+    lineHeight: false,
+    alignLeft: false,
+    tts: false,
+    readingGuide: false,
+    highlightHeadings: false,
+    highlightLinks: false,
+    bigCursor: false,
+    strongFocus: false,
+    pauseMotion: false
+  };
+
+  let state = { ...defaultState };
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    if (saved) {
+      state = { ...defaultState, ...JSON.parse(saved) };
+    }
+  } catch (e) {
+    state = { ...defaultState };
+  }
+
+  // Okuma şeridi ve mavi ışık katmanı
+  const guideEl = document.createElement('div');
+  guideEl.className = 'a11y-reading-guide';
+  guideEl.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(guideEl);
+
+  const blueEl = document.createElement('div');
+  blueEl.className = 'a11y-blue-light-layer';
+  blueEl.setAttribute('aria-hidden', 'true');
+  document.body.appendChild(blueEl);
+
+  // Sabit sağ kenar Erişilebilirlik düğmesi
+  const fab = document.createElement('button');
+  fab.type = 'button';
+  fab.className = 'a11y-fab';
+  fab.id = 'a11yToggleBtn';
+  fab.setAttribute('aria-label', 'Erişilebilirlik Panelini Aç');
+  fab.setAttribute('aria-expanded', 'false');
+  fab.setAttribute('title', 'Erişilebilirlik Ayarları');
+  fab.innerHTML = '<i class="fa-solid fa-universal-access" aria-hidden="true"></i><span class="a11y-fab-badge" id="a11yBadge">0</span>';
+  document.body.appendChild(fab);
+
+  // Arka plan karartma ve yan çekmece paneli
+  const backdrop = document.createElement('div');
+  backdrop.className = 'a11y-backdrop';
+  document.body.appendChild(backdrop);
+
+  const drawer = document.createElement('aside');
+  drawer.className = 'a11y-drawer';
+  drawer.setAttribute('role', 'dialog');
+  drawer.setAttribute('aria-modal', 'true');
+  drawer.setAttribute('aria-label', 'Erişilebilirlik Ayarları Paneli');
+
+  drawer.innerHTML = `
+    <div class="a11y-header">
+      <div class="a11y-title">
+        <i class="fa-solid fa-universal-access" aria-hidden="true"></i>
+        <span>Erişilebilirlik</span>
+      </div>
+      <button type="button" class="a11y-close-x" id="a11yCloseX" aria-label="Paneli Kapat">
+        <i class="fa-solid fa-xmark" aria-hidden="true"></i>
+      </button>
+    </div>
+
+    <div class="a11y-tabs" role="tablist">
+      <button type="button" class="a11y-tab active" role="tab" aria-selected="true" data-tab="profiles">Hızlı Profiller</button>
+      <button type="button" class="a11y-tab" role="tab" aria-selected="false" data-tab="custom">Özel Ayarlar</button>
+    </div>
+
+    <div class="a11y-body">
+      <div class="a11y-tab-panel active" data-panel="profiles">
+        <div class="a11y-grid">
+          <button type="button" class="a11y-card-btn" data-profile="low-vision">
+            <span class="a11y-card-icon"><i class="fa-solid fa-eye-low-vision"></i></span>
+            <span>Az Gören</span>
+          </button>
+          <button type="button" class="a11y-card-btn" data-profile="dyslexia">
+            <span class="a11y-card-icon"><i class="fa-solid fa-font"></i></span>
+            <span>Disleksi</span>
+          </button>
+          <button type="button" class="a11y-card-btn" data-profile="adhd">
+            <span class="a11y-card-icon"><i class="fa-solid fa-bullseye"></i></span>
+            <span>DEHB</span>
+          </button>
+          <button type="button" class="a11y-card-btn" data-profile="epilepsy">
+            <span class="a11y-card-icon"><i class="fa-solid fa-bolt"></i></span>
+            <span>Epilepsi</span>
+          </button>
+          <button type="button" class="a11y-card-btn" data-profile="colorblind">
+            <span class="a11y-card-icon"><i class="fa-solid fa-palette"></i></span>
+            <span>Renk Körlüğü</span>
+          </button>
+          <button type="button" class="a11y-card-btn" data-profile="cataract">
+            <span class="a11y-card-icon"><i class="fa-solid fa-circle-half-stroke"></i></span>
+            <span>Katarakt</span>
+          </button>
+          <button type="button" class="a11y-card-btn" data-profile="elderly">
+            <span class="a11y-card-icon"><i class="fa-solid fa-person-cane"></i></span>
+            <span>Yaşlı Dostu</span>
+          </button>
+          <button type="button" class="a11y-card-btn" data-profile="motor">
+            <span class="a11y-card-icon"><i class="fa-solid fa-hand"></i></span>
+            <span>Motor Bozukluk</span>
+          </button>
+        </div>
+      </div>
+
+      <div class="a11y-tab-panel" data-panel="custom">
+        <div class="a11y-section-label"><i class="fa-solid fa-eye"></i> Renk Körlüğü &amp; Kontrast</div>
+        <div class="a11y-grid">
+          <button type="button" class="a11y-card-btn" data-filter="protanopia">
+            <span class="a11y-card-icon"><i class="fa-solid fa-circle"></i></span>
+            <span>Kırmızı-Yeşil</span>
+          </button>
+          <button type="button" class="a11y-card-btn" data-filter="deuteranopia">
+            <span class="a11y-card-icon"><i class="fa-solid fa-adjust"></i></span>
+            <span>Yeşil-Kırmızı</span>
+          </button>
+          <button type="button" class="a11y-card-btn" data-filter="tritanopia">
+            <span class="a11y-card-icon"><i class="fa-solid fa-droplet"></i></span>
+            <span>Mavi-Sarı</span>
+          </button>
+          <button type="button" class="a11y-card-btn" data-filter="high-contrast">
+            <span class="a11y-card-icon"><i class="fa-solid fa-circle-half-stroke"></i></span>
+            <span>Yüksek Kontrast</span>
+          </button>
+        </div>
+
+        <div class="a11y-section-label"><i class="fa-solid fa-sliders"></i> Arka Plan ve Görünüm</div>
+        <div class="a11y-grid">
+          <button type="button" class="a11y-card-btn" data-toggle="darkMode">
+            <span class="a11y-card-icon"><i class="fa-solid fa-moon"></i></span>
+            <span>Koyu Mod</span>
+          </button>
+          <button type="button" class="a11y-card-btn" data-toggle="blueLight">
+            <span class="a11y-card-icon"><i class="fa-solid fa-sun"></i></span>
+            <span>Mavi Işık</span>
+          </button>
+          <button type="button" class="a11y-card-btn" data-filter="grayscale">
+            <span class="a11y-card-icon"><i class="fa-solid fa-droplet-slash"></i></span>
+            <span>Gri Tonlama</span>
+          </button>
+          <button type="button" class="a11y-card-btn" data-toggle="hideImages">
+            <span class="a11y-card-icon"><i class="fa-solid fa-image"></i></span>
+            <span>Resim Gizle</span>
+          </button>
+        </div>
+
+        <div class="a11y-section-label"><i class="fa-solid fa-text-height"></i> Yazı ve Metin</div>
+        <div class="a11y-grid-3">
+          <button type="button" class="a11y-compact-btn" data-font="sm">Küçült (-)</button>
+          <button type="button" class="a11y-compact-btn" data-font="normal">Normal (A)</button>
+          <button type="button" class="a11y-compact-btn" data-font="lg">Büyüt (+)</button>
+        </div>
+        <div class="a11y-grid a11y-grid-spaced">
+          <button type="button" class="a11y-compact-btn" data-toggle="dyslexia">Disleksi Font</button>
+          <button type="button" class="a11y-compact-btn" data-toggle="letterSpacing">Metin Boşluğu</button>
+          <button type="button" class="a11y-compact-btn" data-toggle="lineHeight">Satır Aralığı</button>
+          <button type="button" class="a11y-compact-btn" data-toggle="alignLeft">Sola Yasla</button>
+        </div>
+
+        <div class="a11y-section-label"><i class="fa-solid fa-book-open-reader"></i> Okuma Araçları</div>
+        <div class="a11y-grid">
+          <button type="button" class="a11y-card-btn" data-toggle="tts">
+            <span class="a11y-card-icon"><i class="fa-solid fa-volume-high"></i></span>
+            <span>Sesli Oku (Tıkla)</span>
+          </button>
+          <button type="button" class="a11y-card-btn" data-toggle="readingGuide">
+            <span class="a11y-card-icon"><i class="fa-solid fa-ruler-horizontal"></i></span>
+            <span>Okuma Şeridi</span>
+          </button>
+          <button type="button" class="a11y-card-btn" data-toggle="highlightHeadings">
+            <span class="a11y-card-icon"><i class="fa-solid fa-heading"></i></span>
+            <span>Başlık Vurgusu</span>
+          </button>
+          <button type="button" class="a11y-card-btn" data-toggle="bigCursor">
+            <span class="a11y-card-icon"><i class="fa-solid fa-arrow-pointer"></i></span>
+            <span>Büyük İmleç</span>
+          </button>
+          <button type="button" class="a11y-card-btn" data-toggle="highlightLinks">
+            <span class="a11y-card-icon"><i class="fa-solid fa-link"></i></span>
+            <span>Bağlantı Vurgusu</span>
+          </button>
+          <button type="button" class="a11y-card-btn" data-toggle="pauseMotion">
+            <span class="a11y-card-icon"><i class="fa-solid fa-pause"></i></span>
+            <span>Animasyon Durdur</span>
+          </button>
+        </div>
+        <div class="a11y-tts-note" id="a11yTtsNote">
+          Sesli Oku aktif: Sayfadaki herhangi bir başlığa veya paragrafa tıklayarak Türkçe dinleyebilirsiniz.
+        </div>
+      </div>
+    </div>
+
+    <div class="a11y-footer">
+      <button type="button" class="a11y-reset-btn" id="a11yResetBtn">
+        <i class="fa-solid fa-trash-can" aria-hidden="true"></i> Tümünü Sıfırla
+      </button>
+      <button type="button" class="a11y-close-btn" id="a11yCloseBtn">Kapat</button>
+    </div>
+  `;
+  document.body.appendChild(drawer);
+
+  const profilePresets = {
+    'low-vision': { fontScale: 'lg', colorFilter: 'high-contrast', highlightLinks: true, bigCursor: true },
+    'dyslexia': { dyslexia: true, letterSpacing: true, lineHeight: true, readingGuide: true, alignLeft: true },
+    'adhd': { readingGuide: true, pauseMotion: true, highlightHeadings: true },
+    'epilepsy': { pauseMotion: true, blueLight: true },
+    'colorblind': { colorFilter: 'protanopia', highlightLinks: true, highlightHeadings: true },
+    'cataract': { fontScale: 'xl', colorFilter: 'high-contrast', darkMode: true },
+    'elderly': { fontScale: 'lg', bigCursor: true, highlightLinks: true, lineHeight: true },
+    'motor': { bigCursor: true, strongFocus: true, pauseMotion: true, highlightLinks: true }
+  };
+
+  const badge = document.getElementById('a11yBadge');
+  const ttsNote = document.getElementById('a11yTtsNote');
+
+  const saveState = () => {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    } catch (e) {}
+  };
+
+  const applyState = () => {
+    const root = document.documentElement;
+    root.classList.remove(
+      'a11y-font-sm', 'a11y-font-lg', 'a11y-font-xl',
+      'a11y-grayscale', 'a11y-high-contrast', 'a11y-cb-protanopia', 'a11y-cb-deuteranopia', 'a11y-cb-tritanopia',
+      'a11y-dark-mode', 'a11y-blue-light', 'a11y-hide-images', 'a11y-dyslexia',
+      'a11y-letter-spacing', 'a11y-line-height', 'a11y-align-left',
+      'a11y-reading-guide-on', 'a11y-highlight-headings', 'a11y-highlight-links',
+      'a11y-big-cursor', 'a11y-strong-focus', 'a11y-pause-motion', 'a11y-tts-active'
+    );
+
+    if (state.fontScale === 'sm') root.classList.add('a11y-font-sm');
+    if (state.fontScale === 'lg') root.classList.add('a11y-font-lg');
+    if (state.fontScale === 'xl') root.classList.add('a11y-font-xl');
+
+    if (state.colorFilter === 'grayscale') root.classList.add('a11y-grayscale');
+    if (state.colorFilter === 'high-contrast') root.classList.add('a11y-high-contrast');
+    if (state.colorFilter === 'protanopia') root.classList.add('a11y-cb-protanopia');
+    if (state.colorFilter === 'deuteranopia') root.classList.add('a11y-cb-deuteranopia');
+    if (state.colorFilter === 'tritanopia') root.classList.add('a11y-cb-tritanopia');
+
+    if (state.darkMode) root.classList.add('a11y-dark-mode');
+    if (state.blueLight) root.classList.add('a11y-blue-light');
+    if (state.hideImages) root.classList.add('a11y-hide-images');
+    if (state.dyslexia) root.classList.add('a11y-dyslexia');
+    if (state.letterSpacing) root.classList.add('a11y-letter-spacing');
+    if (state.lineHeight) root.classList.add('a11y-line-height');
+    if (state.alignLeft) root.classList.add('a11y-align-left');
+    if (state.readingGuide) root.classList.add('a11y-reading-guide-on');
+    if (state.highlightHeadings) root.classList.add('a11y-highlight-headings');
+    if (state.highlightLinks) root.classList.add('a11y-highlight-links');
+    if (state.bigCursor) root.classList.add('a11y-big-cursor');
+    if (state.strongFocus) root.classList.add('a11y-strong-focus');
+    if (state.pauseMotion) root.classList.add('a11y-pause-motion');
+    if (state.tts) root.classList.add('a11y-tts-active');
+
+    // Epilepsi / Animasyon Durdur aktifse arka plan videosunu da duraklat
+    const heroVideo = document.getElementById('heroVideo');
+    if (heroVideo && state.pauseMotion && !heroVideo.paused) {
+      heroVideo.pause();
+    }
+
+    // Düğme aktif durumlarını güncelle
+    drawer.querySelectorAll('[data-profile]').forEach((btn) => {
+      btn.classList.toggle('active', state.profile === btn.dataset.profile);
+    });
+    drawer.querySelectorAll('[data-filter]').forEach((btn) => {
+      btn.classList.toggle('active', state.colorFilter === btn.dataset.filter);
+    });
+    drawer.querySelectorAll('[data-font]').forEach((btn) => {
+      const f = btn.dataset.font;
+      const isMatch = state.fontScale === f || (f === 'lg' && state.fontScale === 'xl');
+      btn.classList.toggle('active', isMatch);
+    });
+    drawer.querySelectorAll('[data-toggle]').forEach((btn) => {
+      btn.classList.toggle('active', Boolean(state[btn.dataset.toggle]));
+    });
+
+    if (ttsNote) {
+      ttsNote.classList.toggle('visible', Boolean(state.tts));
+    }
+
+    // Aktif ayar sayacı rozeti
+    let activeCount = 0;
+    if (state.fontScale !== 'normal') activeCount++;
+    if (state.colorFilter !== 'none') activeCount++;
+    ['darkMode', 'blueLight', 'hideImages', 'dyslexia', 'letterSpacing', 'lineHeight',
+     'alignLeft', 'tts', 'readingGuide', 'highlightHeadings', 'highlightLinks',
+     'bigCursor', 'strongFocus', 'pauseMotion'].forEach((k) => {
+      if (state[k]) activeCount++;
+    });
+
+    if (badge) {
+      badge.textContent = String(activeCount);
+      badge.classList.toggle('visible', activeCount > 0);
+    }
+
+    saveState();
+  };
+
+  // Panel aç / kapat
+  const setDrawerOpen = (open) => {
+    drawer.classList.toggle('open', open);
+    backdrop.classList.toggle('open', open);
+    document.body.classList.toggle('a11y-scroll-lock', open);
+    fab.setAttribute('aria-expanded', String(open));
+    if (open) {
+      const mainNav = document.getElementById('mainNav');
+      const menuBtn = document.getElementById('menuToggle');
+      const siteHeader = document.querySelector('.site-header');
+      if (mainNav && mainNav.classList.contains('open')) {
+        mainNav.classList.remove('open');
+        if (siteHeader) siteHeader.classList.remove('menu-open');
+        if (menuBtn) {
+          menuBtn.setAttribute('aria-expanded', 'false');
+          const icon = menuBtn.querySelector('i');
+          if (icon) icon.className = 'fa-solid fa-bars';
+        }
+        closeAllDropdowns();
+      }
+    }
+  };
+
+  fab.addEventListener('click', (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+    setDrawerOpen(!drawer.classList.contains('open'));
+  });
+  backdrop.addEventListener('click', () => setDrawerOpen(false));
+  drawer.querySelector('#a11yCloseX').addEventListener('click', () => setDrawerOpen(false));
+  drawer.querySelector('#a11yCloseBtn').addEventListener('click', () => setDrawerOpen(false));
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape' && drawer.classList.contains('open')) {
+      setDrawerOpen(false);
+    }
+  });
+
+  // Sekme geçişleri
+  drawer.querySelectorAll('.a11y-tab').forEach((tab) => {
+    tab.addEventListener('click', () => {
+      const target = tab.dataset.tab;
+      drawer.querySelectorAll('.a11y-tab').forEach((t) => {
+        const isTarget = t.dataset.tab === target;
+        t.classList.toggle('active', isTarget);
+        t.setAttribute('aria-selected', String(isTarget));
+      });
+      drawer.querySelectorAll('.a11y-tab-panel').forEach((p) => {
+        p.classList.toggle('active', p.dataset.panel === target);
+      });
+    });
+  });
+
+  // Hızlı Profiller
+  drawer.querySelectorAll('[data-profile]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.profile;
+      if (state.profile === key) {
+        state = { ...defaultState };
+      } else {
+        state = { ...defaultState, ...profilePresets[key], profile: key };
+      }
+      applyState();
+    });
+  });
+
+  // Renk Filtreleri
+  drawer.querySelectorAll('[data-filter]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const f = btn.dataset.filter;
+      state.profile = null;
+      state.colorFilter = state.colorFilter === f ? 'none' : f;
+      applyState();
+    });
+  });
+
+  // Yazı Boyutu
+  drawer.querySelectorAll('[data-font]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const f = btn.dataset.font;
+      state.profile = null;
+      if (f === 'lg' && state.fontScale === 'lg') {
+        state.fontScale = 'xl';
+      } else {
+        state.fontScale = f;
+      }
+      applyState();
+    });
+  });
+
+  // İkili Aç/Kapa Özellikleri
+  drawer.querySelectorAll('[data-toggle]').forEach((btn) => {
+    btn.addEventListener('click', () => {
+      const key = btn.dataset.toggle;
+      state.profile = null;
+      state[key] = !state[key];
+      if (key === 'tts' && !state.tts && 'speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+      }
+      applyState();
+    });
+  });
+
+  // Tümünü Sıfırla
+  drawer.querySelector('#a11yResetBtn').addEventListener('click', () => {
+    state = { ...defaultState };
+    if ('speechSynthesis' in window) {
+      window.speechSynthesis.cancel();
+    }
+    applyState();
+  });
+
+  // Okuma şeridi imleç/dokunma takibi
+  const moveGuide = (y) => {
+    if (!state.readingGuide) return;
+    document.documentElement.style.setProperty('--a11y-guide-y', `${y}px`);
+  };
+  window.addEventListener('mousemove', (e) => moveGuide(e.clientY), { passive: true });
+  window.addEventListener('touchmove', (e) => {
+    if (e.touches.length) moveGuide(e.touches[0].clientY);
+  }, { passive: true });
+
+  // Sesli Oku (Web Speech API - Türkçe)
+  document.addEventListener('click', (e) => {
+    if (!state.tts) return;
+    if (e.target.closest('.a11y-drawer, .a11y-fab, a, button, input, select, textarea, label')) return;
+    const readable = e.target.closest('main h1, main h2, main h3, main h4, main p, main li, main td');
+    if (!readable) return;
+    const text = readable.textContent.trim();
+    if (!text || !('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const utter = new SpeechSynthesisUtterance(text);
+    utter.lang = 'tr-TR';
+    utter.rate = 0.96;
+    window.speechSynthesis.speak(utter);
+  });
+
+  applyState();
 }
